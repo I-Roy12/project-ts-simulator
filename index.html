@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PROJECT TS — Digital Twin</title>
+<!-- OFFLINE VERSION: No external dependencies -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PROJECT TS">
+<meta name="theme-color" content="#020810">
+<link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22PROJECT%20TS%20Digital%20Twin%22%2C%22short_name%22%3A%22PROJECT%20TS%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23020810%22%2C%22theme_color%22%3A%22%23020810%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF8WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgOS4xLWMwMDEgNzkuMTQ2Mjg5OSwgMjAyMy8wNi8yNS0yMDowMToxNSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDI1LjAgKE1hY2ludG9zaCkiIHhtcDpDcmVhdGVEYXRlPSIyMDI0LTAxLTAxVDAwOjAwOjAwKzA5OjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNC0wMS0wMVQwMDowMDowMCswOTowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNC0wMS0wMVQwMDowMDowMCswOTowMCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDoxIiB4bXBNTTpEb2N1bWVudElEPSJhZG9iZTpkb2NpZDpwaG90b3Nob3A6MSIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjEiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIj4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDoxIiBzdEV2dDp3aGVuPSIyMDI0LTAxLTAxVDAwOjAwOjAwKzA5OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjUuMCAoTWFjaW50b3NoKSIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE%2BIDw%2FeHBhY2tldCBlbmQ9InIiPz6AAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
+<script>
+if('serviceWorker' in navigator){
+  const sw = `
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open('ts-v1').then(c => c.addAll([location.pathname])));
+    });
+    self.addEventListener('fetch', e => {
+      e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+    });
+  `;
+  const blob = new Blob([sw], {type:'application/javascript'});
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(()=>{});
+}
+</script>
+<style>
+
+  :root {
+    --bg: #020810;
+    --panel: #060f1e;
+    --border: #0a2040;
+    --accent: #00d4ff;
+    --accent2: #00ff88;
+    --warn: #ff6b35;
+    --danger: #ff2255;
+    --text: #c8e0f0;
+    --muted: #3a6080;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, 'Hiragino Sans', 'Yu Gothic', sans-serif;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(0,180,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,180,255,0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events:none; z-index:0;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    flex-shrink: 0;
+    height: 48px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    position: relative;
+    z-index: 10;
+  }
+  .logo {
+    font-family: 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(0,212,255,0.4);
+  }
+  .logo small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .status {
+    font-family: 'Courier New', 'SF Mono', Menlo, monospace;
+    font-size: 9px;
+    color: var(--accent2);
+    text-align: right;
+  }
+  .dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent2);
+    animation: pulse 2s infinite;
+    vertical-align: middle;
+    margin-right: 3px;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  /* ===== MAIN TABS (top) ===== */
+  .main-tabs {
+    flex-shrink: 0;
+    display: flex;
+    background: var(--panel);
+    border-bottom: 2px solid var(--border);
+    position: relative;
+    z-index: 10;
+  }
+  .main-tab {
+    flex: 1;
+    padding: 11px 4px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    text-align: center;
+  }
+  .main-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: rgba(0,212,255,0.05);
+  }
+
+  /* ===== PAGE CONTENT ===== */
+  .page {
+    flex: 1;
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+  }
+  .page.active { display: flex; }
+
+  /* ===== GRAPH PAGE ===== */
+  .graph-page {
+    padding: 10px 12px 8px;
+    gap: 8px;
+  }
+
+  /* site + week + chart-tab row */
+  .ctrl-row {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .chip-group { display: flex; gap: 3px; }
+  .chip {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 5px 8px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .chip.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,0.1);
+  }
+  .chip.week.active { border-color: var(--accent2); color: var(--accent2); background: rgba(0,255,136,0.08); }
+  .divider { width: 1px; background: var(--border); flex-shrink: 0; }
+
+  canvas {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: block;
+  }
+
+  /* metrics */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .metric {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 5px 3px;
+    text-align: center;
+    border-radius: 2px;
+  }
+  .metric-label { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:7px; color:var(--muted); letter-spacing:0.3px; margin-bottom:2px; }
+  .metric-value { font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:17px; color:var(--accent); line-height:1; }
+  .metric-unit  { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:7px; color:var(--muted); margin-top:1px; }
+  .metric.good .metric-value  { color: var(--accent2); }
+  .metric.warn .metric-value  { color: var(--warn); }
+  .metric.danger .metric-value { color: var(--danger); }
+
+  /* run button */
+  .run-row {
+    flex-shrink: 0;
+    display: flex;
+    gap: 6px;
+  }
+  .run-btn {
+    flex: 1;
+    padding: 11px;
+    background: transparent;
+    border: 1px solid var(--accent2);
+    color: var(--accent2);
+    font-family: 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+  .run-btn:active { background: rgba(0,255,136,0.1); }
+  .run-btn.running { opacity: 0.6; animation: blink 0.5s infinite; }
+  @keyframes blink { 50%{opacity:0.3} }
+
+  /* ===== CONTROL PAGE ===== */
+  .control-page {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 14px 24px;
+    gap: 0;
+  }
+  .control-page::-webkit-scrollbar { display: none; }
+
+  .s-title {
+    font-family: 'Courier New', 'SF Mono', Menlo, monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 0 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+
+  .gene-row { margin-bottom: 16px; }
+  .gene-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+  .gene-name { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:12px; color:var(--text); }
+  .badge {
+    font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px;
+    padding: 2px 6px; border-radius: 2px;
+  }
+  .bd { background:rgba(0,255,136,0.12); color:var(--accent2); border:1px solid rgba(0,255,136,0.25); }
+  .bs { background:rgba(0,212,255,0.12); color:var(--accent);  border:1px solid rgba(0,212,255,0.25); }
+  .bi { background:rgba(255,107,53,0.12); color:var(--warn);   border:1px solid rgba(255,107,53,0.25); }
+
+  .gene-desc { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px; color:var(--muted); margin-bottom:6px; }
+
+  input[type=range] {
+    width:100%; height:4px;
+    -webkit-appearance:none;
+    background:var(--border);
+    outline:none; cursor:pointer; border-radius:2px;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance:none;
+    width:22px; height:22px; border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 10px rgba(0,212,255,0.4);
+    cursor:pointer;
+    border:2px solid var(--bg);
+  }
+  .wi input[type=range]::-webkit-slider-thumb {
+    background:var(--warn);
+    box-shadow:0 0 10px rgba(255,107,53,0.4);
+  }
+  .gene-val {
+    font-family:'Courier New','SF Mono',Menlo,monospace; font-size:10px;
+    color:var(--accent); text-align:right; margin-top:3px;
+  }
+  .wv { color:var(--warn) !important; }
+
+  /* cascade */
+  .cascade {
+    display:flex; align-items:center; gap:5px; flex-wrap:wrap;
+    padding:8px 10px;
+    background:rgba(0,0,0,0.3);
+    border:1px solid var(--border);
+    border-radius:3px;
+    margin-bottom:14px;
+    font-family:'Courier New','SF Mono',Menlo,monospace; font-size:10px;
+  }
+  .cs { color:var(--muted); transition:color 0.3s; }
+  .cs.on { color:var(--accent2); text-shadow:0 0 8px var(--accent2); }
+  .ca { color:var(--border); }
+
+  /* data table in control page */
+  .table-wrap {
+    margin-top: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+  .table-wrap::-webkit-scrollbar { height: 3px; }
+  .table-wrap::-webkit-scrollbar-thumb { background: var(--border); }
+  table { width:100%; border-collapse:collapse; min-width:480px; }
+  th {
+    font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px;
+    color:var(--muted); letter-spacing:1px;
+    padding:6px 8px; border-bottom:1px solid var(--border);
+    background:var(--panel); text-align:left; white-space:nowrap;
+  }
+  td {
+    font-family:'Courier New','SF Mono',Menlo,monospace; font-size:10px;
+    color:var(--text); padding:6px 8px;
+    border-bottom:1px solid rgba(10,32,64,0.5); white-space:nowrap;
+  }
+  .tg { color:var(--accent2); }
+  .tw { color:var(--warn); }
+  .td { color:var(--danger); }
+  .ta { color:var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    PROJECT TS
+    <small>DIGITAL TWIN SIMULATOR v1.0</small>
+  </div>
+  <div class="status">
+    <span class="dot"></span>ONLINE<br>
+    <span id="ts">--:--:--</span>
+  </div>
+</div>
+
+<!-- MAIN TABS -->
+<div class="main-tabs">
+  <button class="main-tab active" onclick="switchMain('graph',this)">GRAPH</button>
+  <button class="main-tab" onclick="switchMain('control',this)">CONTROL</button>
+  <button class="main-tab" onclick="switchMain('data',this)">DATA</button>
+</div>
+
+<!-- ===== GRAPH PAGE ===== -->
+<div class="page graph-page active" id="page-graph">
+
+  <div class="ctrl-row">
+    <div class="chip-group">
+      <button class="chip active" onclick="setTarget('face',this)">顔面</button>
+      <button class="chip" onclick="setTarget('pelvis',this)">骨盤</button>
+      <button class="chip" onclick="setTarget('shoulder',this)">肩幅</button>
+    </div>
+    <div class="divider"></div>
+    <div class="chip-group">
+      <button class="chip week active" onclick="setWeek(1,this)">W1</button>
+      <button class="chip week" onclick="setWeek(2,this)">W2</button>
+      <button class="chip week" onclick="setWeek(3,this)">W3</button>
+      <button class="chip week" onclick="setWeek(4,this)">W4</button>
+    </div>
+    <div class="divider"></div>
+    <div class="chip-group">
+      <button class="chip active" id="tab-expr" onclick="setTab('expression',this)">EXPR</button>
+      <button class="chip" id="tab-casc" onclick="setTab('cascade',this)">CASC</button>
+      <button class="chip" id="tab-effc" onclick="setTab('efficacy',this)">EFFC</button>
+    </div>
+  </div>
+
+  <canvas id="mainChart"></canvas>
+
+  <div class="metrics">
+    <div class="metric good">
+      <div class="metric-label">EFFICACY</div>
+      <div class="metric-value" id="m-eff">--</div>
+      <div class="metric-unit">%</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">PIEZO1</div>
+      <div class="metric-value" id="m-p">--</div>
+      <div class="metric-unit">fold</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">RUNX2</div>
+      <div class="metric-value" id="m-r">--</div>
+      <div class="metric-unit">casc</div>
+    </div>
+    <div class="metric warn">
+      <div class="metric-label">RISK</div>
+      <div class="metric-value" id="m-risk">--</div>
+      <div class="metric-unit">/100</div>
+    </div>
+    <div class="metric good">
+      <div class="metric-label">FIX</div>
+      <div class="metric-value" id="m-fix">--</div>
+      <div class="metric-unit">%</div>
+    </div>
+  </div>
+
+  <div class="run-row">
+    <button class="run-btn" id="runBtn" onclick="runSim()">▶ RUN SIMULATION</button>
+  </div>
+</div>
+
+<!-- ===== CONTROL PAGE ===== -->
+<div class="page control-page" id="page-control">
+
+  <div class="cascade">
+    <span class="cs" id="cs1">BMP2</span>
+    <span class="ca">→</span>
+    <span class="cs" id="cs2">Smad</span>
+    <span class="ca">→</span>
+    <span class="cs" id="cs3">RUNX2</span>
+    <span class="ca">→</span>
+    <span class="cs" id="cs4">SIRT1</span>
+  </div>
+
+  <div class="s-title">DIRECT LAYER — 直接操作可能</div>
+
+  <div class="gene-row">
+    <div class="gene-header">
+      <span class="gene-name">PIEZO1</span>
+      <span class="badge bd">1.16 DIRECT</span>
+    </div>
+    <div class="gene-desc">機械感知センサー / プロモーター全域（0〜600）介入可</div>
+    <input type="range" min="0" max="100" value="60" id="piezo1" oninput="upd('piezo1')">
+    <div class="gene-val" id="v-piezo1">60 nmol</div>
+  </div>
+
+  <div class="gene-row">
+    <div class="gene-header">
+      <span class="gene-name">BMP2</span>
+      <span class="badge bd">1.12 DIRECT</span>
+    </div>
+    <div class="gene-desc">骨形成仕上げ材 / 位置0〜80・100〜380</div>
+    <input type="range" min="0" max="100" value="40" id="bmp2" oninput="upd('bmp2')">
+    <div class="gene-val" id="v-bmp2">40 nmol</div>
+  </div>
+
+  <div class="s-title">SEMI-DIRECT LAYER — 安全ゾーンのみ</div>
+
+  <div class="gene-row">
+    <div class="gene-header">
+      <span class="gene-name">TET1</span>
+      <span class="badge bs">0.56 SEMI</span>
+    </div>
+    <div class="gene-desc">DNAメチル化消去 / 安全ゾーン位置0〜80のみ</div>
+    <input type="range" min="0" max="80" value="40" id="tet1" oninput="upd('tet1')">
+    <div class="gene-val" id="v-tet1">40 nmol</div>
+  </div>
+
+  <div class="gene-row">
+    <div class="gene-header">
+      <span class="gene-name">KDM3A</span>
+      <span class="badge bs">0.59 SEMI</span>
+    </div>
+    <div class="gene-desc">H3K9me2除去 / 基質認識ドメイン150〜230のみ</div>
+    <input type="range" min="0" max="80" value="35" id="kdm3a" oninput="upd('kdm3a')">
+    <div class="gene-val" id="v-kdm3a">35 nmol</div>
+  </div>
+
+  <div class="s-title">INDIRECT LAYER — 過剰投与注意</div>
+
+  <div class="gene-row wi">
+    <div class="gene-header">
+      <span class="gene-name">NMN → SIRT1</span>
+      <span class="badge bi">0.46 INDIRECT</span>
+    </div>
+    <div class="gene-desc">NAD+経由でSIRT1を間接活性化 / 固定化の鍵</div>
+    <input type="range" min="0" max="100" value="50" id="sirt1" oninput="upd('sirt1')">
+    <div class="gene-val wv" id="v-sirt1">50 mg/kg</div>
+  </div>
+
+  <div class="gene-row wi">
+    <div class="gene-header">
+      <span class="gene-name">IL-1β → MMP13</span>
+      <span class="badge bi">0.21 INDIRECT</span>
+    </div>
+    <div class="gene-desc">微量投与で骨基質分解を誘導 / 過剰でRisk上昇</div>
+    <input type="range" min="0" max="30" value="5" id="mmp13" oninput="upd('mmp13')">
+    <div class="gene-val wv" id="v-mmp13">5 pg/mL</div>
+  </div>
+
+  <div class="gene-row wi">
+    <div class="gene-header">
+      <span class="gene-name">Relaxin → RXFP1</span>
+      <span class="badge bi">0.15 INDIRECT</span>
+    </div>
+    <div class="gene-desc">骨盤じん帯弛緩 / 骨盤モードのみ有効</div>
+    <input type="range" min="0" max="100" value="30" id="rxfp1" oninput="upd('rxfp1')">
+    <div class="gene-val wv" id="v-rxfp1">30 ng/mL</div>
+  </div>
+
+  <button class="run-btn" onclick="runSim();switchMain('graph',document.querySelector('.main-tab'))">
+    ▶ RUN → GRAPH
+  </button>
+
+</div>
+
+<!-- ===== DATA PAGE ===== -->
+<div class="page" id="page-data" style="padding:10px 10px 16px; overflow:hidden; flex-direction:column; gap:8px;">
+  <div style="font-family:'Courier New','SF Mono',Menlo,monospace;font-size:10px;color:var(--muted);letter-spacing:1px;flex-shrink:0;">
+    28-DAY SIMULATION LOG
+  </div>
+  <div class="table-wrap" style="flex:1;overflow-y:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>DAY</th>
+          <th>PIEZO1</th>
+          <th>BMP2</th>
+          <th>RUNX2</th>
+          <th>SIRT1</th>
+          <th>MMP13</th>
+          <th>EFFICACY</th>
+          <th>RISK</th>
+          <th>FIX%</th>
+          <th>STATUS</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        <tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px;">— RUN SIMULATION —</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+let target='face', week=1, tab='expression', simData=null, af=null, prog=0;
+
+// timestamp
+setInterval(()=>{ document.getElementById('ts').textContent=new Date().toLocaleTimeString('ja-JP'); },1000);
+
+// ===== NAVIGATION =====
+function switchMain(id, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  // find matching tab button
+  document.querySelectorAll('.main-tab').forEach(t=>{
+    if(t.textContent.trim().toLowerCase()===id || (id==='graph'&&t.textContent.includes('GRAPH')) || (id==='control'&&t.textContent.includes('CONTROL')) || (id==='data'&&t.textContent.includes('DATA'))) t.classList.add('active');
+  });
+  if(id==='graph' && simData) { setTimeout(()=>drawChart(simData),50); }
+}
+
+// target chips
+document.querySelectorAll('#page-graph .ctrl-row .chip-group:nth-child(1) .chip').forEach(b=>{
+  b.onclick=function(){ setTarget(this.dataset.t||['face','pelvis','shoulder'][[...this.parentElement.children].indexOf(this)],this); };
+});
+function setTarget(t,el){
+  target=t;
+  document.querySelectorAll('.chip:not(.week):not(#tab-expr):not(#tab-casc):not(#tab-effc)').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  if(simData) runSim();
+}
+function setWeek(w,el){
+  week=w;
+  document.querySelectorAll('.chip.week').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+}
+function setTab(t,el){
+  tab=t;
+  ['tab-expr','tab-casc','tab-effc'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  if(el) el.classList.add('active');
+  if(simData) drawChart(simData);
+}
+
+// ===== SLIDERS =====
+const units={piezo1:'nmol',bmp2:'nmol',tet1:'nmol',kdm3a:'nmol',sirt1:'mg/kg',mmp13:'pg/mL',rxfp1:'ng/mL'};
+function upd(id){
+  const v=document.getElementById(id).value;
+  document.getElementById('v-'+id).textContent=v+' '+units[id];
+  updCascade();
+}
+function updCascade(){
+  const b=+document.getElementById('bmp2').value, s=+document.getElementById('sirt1').value;
+  ['cs1','cs2','cs3'].forEach(id=>document.getElementById(id).className='cs'+(b>20?' on':''));
+  document.getElementById('cs4').className='cs'+(s>20?' on':'');
+}
+
+// ===== SIMULATION (ODE) =====
+function simulate(){
+  const p={
+    piezo1:+document.getElementById('piezo1').value/100,
+    bmp2:  +document.getElementById('bmp2').value/100,
+    tet1:  +document.getElementById('tet1').value/80,
+    kdm3a: +document.getElementById('kdm3a').value/80,
+    sirt1: +document.getElementById('sirt1').value/100,
+    mmp13: +document.getElementById('mmp13').value/30,
+    rxfp1: +document.getElementById('rxfp1').value/100,
+  };
+  const mod={face:{pi:1.0,b:1.0,m:0.8,r:0.0},pelvis:{pi:0.9,b:0.9,m:0.6,r:1.0},shoulder:{pi:0.8,b:0.8,m:1.2,r:0.0}}[target];
+  const data=[];
+  let plasticity=0,piezoExp=0,bmp2Exp=0,runx2=0,sirt1Act=0,mmp13Act=0,efficacy=0,fixRate=0;
+  for(let d=0;d<=28;d++){
+    const wk=Math.ceil((d+1)/7);
+    const g1=wk>=1?1:0,g2=wk>=2?1:0,g3=wk>=3?1:0;
+    const t=d/28;
+    const rankl=p.tet1*g1*Math.min(1,t*6);
+    mmp13Act+=(p.mmp13*mod.m*g1*0.8-mmp13Act)*0.1;
+    plasticity=Math.min(1,rankl*0.6+mmp13Act*0.4);
+    piezoExp+=(p.piezo1*mod.pi*g2*plasticity-piezoExp)*0.08;
+    bmp2Exp+=(p.bmp2*mod.b*g2-bmp2Exp)*0.12;
+    runx2+=(bmp2Exp*0.85*0.9-runx2)*0.06;
+    sirt1Act+=(p.sirt1*g3*0.8-sirt1Act)*0.07;
+    const rxEff=p.rxfp1*mod.r*g2;
+    const shape=piezoExp*0.7+p.bmp2*mod.b*g2*0.3;
+    fixRate=Math.min(100,runx2*sirt1Act*120*(g3?1:0));
+    efficacy+=(( shape*0.4+fixRate/100*0.4+rxEff*0.2)*100-efficacy)*0.05;
+    efficacy=Math.max(0,Math.min(100,efficacy));
+    const risk=Math.min(100,(p.mmp13>0.7?(p.mmp13-0.7)*80:0)+(p.piezo1>0.85?(p.piezo1-0.85)*60:0)+(p.rxfp1>0.8&&target!=='pelvis'?p.rxfp1*30:0))*(1-fixRate/200);
+    const st=d===0?'INIT':efficacy>80&&risk<20?'OPTIMAL':efficacy>60&&risk<40?'NOMINAL':risk>60?'ALERT':efficacy<30&&d>14?'LOW':'RUNNING';
+    data.push({day:d,piezoExp:+(piezoExp*10).toFixed(2),bmp2Exp:+(bmp2Exp*10).toFixed(2),runx2:+(runx2*10).toFixed(2),sirt1Act:+(sirt1Act*10).toFixed(2),mmp13Act:+(mmp13Act*10).toFixed(2),efficacy:+efficacy.toFixed(1),risk:+risk.toFixed(1),fixRate:+fixRate.toFixed(1),st});
+  }
+  return data;
+}
+
+function runSim(){
+  const btn=document.getElementById('runBtn');
+  btn.classList.add('running'); btn.textContent='◌ COMPUTING...';
+  setTimeout(()=>{
+    simData=simulate();
+    prog=0; animateChart();
+    updateMetrics(simData[simData.length-1]);
+    updateTable(simData);
+    btn.classList.remove('running'); btn.textContent='▶ RUN SIMULATION';
+  },300);
+}
+
+function animateChart(){
+  if(af) cancelAnimationFrame(af);
+  function step(){ prog=Math.min(prog+1.4,simData.length-1); drawChart(simData,Math.floor(prog)); if(prog<simData.length-1) af=requestAnimationFrame(step); }
+  step();
+}
+
+// ===== DRAW CHART =====
+function drawChart(data,limit){
+  const canvas=document.getElementById('mainChart');
+  const ctx=canvas.getContext('2d');
+  const rect=canvas.getBoundingClientRect();
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=rect.width*dpr; canvas.height=rect.height*dpr;
+  ctx.scale(dpr,dpr);
+  const W=rect.width,H=rect.height;
+  const n=limit!==undefined?limit+1:data.length;
+  const pad={l:34,r:8,t:18,b:26};
+  const w=W-pad.l-pad.r,h=H-pad.t-pad.b;
+  ctx.clearRect(0,0,W,H);
+
+  // grid
+  ctx.strokeStyle='rgba(10,32,64,0.9)'; ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){
+    const y=pad.t+h*i/5;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+w,y); ctx.stroke();
+    ctx.fillStyle='rgba(58,96,128,0.7)'; ctx.font='9px Courier New';
+    ctx.fillText((100-i*20)+'%',2,y+4);
+  }
+  for(let i=0;i<=4;i++){
+    const x=pad.l+w*i/4;
+    ctx.beginPath(); ctx.moveTo(x,pad.t); ctx.lineTo(x,pad.t+h); ctx.stroke();
+    ctx.fillStyle='rgba(58,96,128,0.6)'; ctx.font='9px Courier New';
+    ctx.fillText('W'+(i+1),x-7,pad.t+h+14);
+  }
+
+  const toX=i=>pad.l+(i/(data.length-1))*w;
+  const toY=(v,mx=100)=>pad.t+h*(1-v/mx);
+
+  function line(arr,color,mx=100,dash=[]){
+    if(n<2) return;
+    ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=2; ctx.setLineDash(dash);
+    for(let i=0;i<n;i++){const x=toX(i),y=toY(arr[i],mx);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();
+    ctx.beginPath(); ctx.strokeStyle=color+'33'; ctx.lineWidth=7;
+    for(let i=0;i<n;i++){const x=toX(i),y=toY(arr[i],mx);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  function fill(arr,color,mx=100){
+    if(n<2) return;
+    ctx.beginPath();
+    for(let i=0;i<n;i++){const x=toX(i),y=toY(arr[i],mx);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.lineTo(toX(n-1),pad.t+h); ctx.lineTo(pad.l,pad.t+h); ctx.closePath();
+    ctx.fillStyle=color; ctx.fill();
+  }
+  function legend(items){
+    items.forEach(([lb,col],i)=>{
+      ctx.fillStyle=col; ctx.fillRect(pad.l+i*78,pad.t+3,14,2);
+      ctx.fillStyle='rgba(200,224,240,0.55)'; ctx.font='8px Courier New';
+      ctx.fillText(lb,pad.l+i*78+18,pad.t+8);
+    });
+  }
+
+  if(tab==='expression'){
+    fill(data.map(d=>d.efficacy),'rgba(0,212,255,0.05)');
+    line(data.map(d=>d.efficacy),'#00d4ff');
+    line(data.map(d=>d.piezoExp*10),'#00ff88');
+    line(data.map(d=>d.bmp2Exp*10),'#ffc800',100,[4,4]);
+    line(data.map(d=>d.risk),'#ff2255',100,[2,6]);
+    legend([['EFF','#00d4ff'],['PIEZO1','#00ff88'],['BMP2','#ffc800'],['RISK','#ff2255']]);
+  } else if(tab==='cascade'){
+    fill(data.map(d=>d.runx2*10),'rgba(0,255,136,0.04)');
+    line(data.map(d=>d.bmp2Exp*10),'#ffc800');
+    line(data.map(d=>d.runx2*10),'#00ff88');
+    line(data.map(d=>d.sirt1Act*10),'#ff6b35');
+    line(data.map(d=>d.mmp13Act*10),'#c864ff',100,[3,3]);
+    legend([['BMP2','#ffc800'],['RUNX2','#00ff88'],['SIRT1','#ff6b35'],['MMP13','#c864ff']]);
+  } else {
+    fill(data.map(d=>d.efficacy),'rgba(0,212,255,0.06)');
+    fill(data.map(d=>d.fixRate),'rgba(0,255,136,0.04)');
+    line(data.map(d=>d.efficacy),'#00d4ff');
+    line(data.map(d=>d.fixRate),'#00ff88');
+    line(data.map(d=>d.risk),'#ff2255',100,[2,4]);
+    const y80=toY(80);
+    ctx.beginPath(); ctx.strokeStyle='rgba(0,255,136,0.25)'; ctx.setLineDash([4,4]); ctx.lineWidth=1;
+    ctx.moveTo(pad.l,y80); ctx.lineTo(pad.l+w,y80); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='rgba(0,255,136,0.45)'; ctx.font='8px Courier New'; ctx.fillText('TARGET 80%',pad.l+4,y80-3);
+    legend([['EFF','#00d4ff'],['FIX%','#00ff88'],['RISK','#ff2255']]);
+  }
+}
+
+function updateMetrics(d){
+  const e=d.efficacy,r=d.risk;
+  document.getElementById('m-eff').textContent=e.toFixed(0);
+  document.getElementById('m-eff').parentElement.className='metric '+(e>=80?'good':e>=60?'':'warn');
+  document.getElementById('m-p').textContent=d.piezoExp.toFixed(1);
+  document.getElementById('m-r').textContent=d.runx2.toFixed(1);
+  document.getElementById('m-risk').textContent=r.toFixed(0);
+  document.getElementById('m-risk').parentElement.className='metric '+(r>=60?'danger':r>=30?'warn':'');
+  document.getElementById('m-fix').textContent=d.fixRate.toFixed(0);
+}
+
+function updateTable(data){
+  document.getElementById('tbody').innerHTML=data.map(d=>{
+    const ec=d.efficacy>=80?'tg':d.efficacy>=60?'ta':'tw';
+    const rc=d.risk>=60?'td':d.risk>=30?'tw':'tg';
+    const sc=d.st==='OPTIMAL'?'tg':d.st==='ALERT'?'td':d.st==='RUNNING'?'ta':'';
+    return `<tr>
+      <td class="ta">D${String(d.day).padStart(2,'0')}</td>
+      <td>${d.piezoExp}x</td><td>${d.bmp2Exp}x</td><td>${d.runx2}x</td>
+      <td>${d.sirt1Act}x</td><td>${d.mmp13Act}x</td>
+      <td class="${ec}">${d.efficacy}%</td>
+      <td class="${rc}">${d.risk}</td>
+      <td class="${d.fixRate>=80?'tg':''}">${d.fixRate}%</td>
+      <td class="${sc}">${d.st}</td>
+    </tr>`;
+  }).join('');
+}
+
+// init
+updCascade();
+runSim();
+</script>
+</body>
+</html>
