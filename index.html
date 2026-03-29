@@ -376,11 +376,12 @@ if('serviceWorker' in navigator){
       <button class="chip week" onclick="setWeek(3,this)">W3</button>
       <button class="chip week" onclick="setWeek(4,this)">W4</button>
     </div>
-    <div class="divider"></div>
-    <div class="chip-group">
-      <button class="chip active" id="tab-expr" onclick="setTab('expression',this)">EXPR</button>
-      <button class="chip" id="tab-casc" onclick="setTab('cascade',this)">CASC</button>
-      <button class="chip" id="tab-effc" onclick="setTab('efficacy',this)">EFFC</button>
+  </div>
+  <div class="ctrl-row" style="margin-top:4px;">
+    <div class="chip-group" style="flex:1;">
+      <button class="chip active" id="tab-expr" onclick="setTab('expression',this)" style="flex:1;">EXPRESSION</button>
+      <button class="chip" id="tab-casc" onclick="setTab('cascade',this)" style="flex:1;">CASCADE</button>
+      <button class="chip" id="tab-effc" onclick="setTab('efficacy',this)" style="flex:1;">EFFICACY</button>
     </div>
   </div>
 
