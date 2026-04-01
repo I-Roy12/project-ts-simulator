@@ -3,30 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PROJECT TS — Digital Twin</title>
-<!-- OFFLINE VERSION: No external dependencies -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PROJECT TS">
-<meta name="theme-color" content="#020810">
-<link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22PROJECT%20TS%20Digital%20Twin%22%2C%22short_name%22%3A%22PROJECT%20TS%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23020810%22%2C%22theme_color%22%3A%22%23020810%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF8WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgOS4xLWMwMDEgNzkuMTQ2Mjg5OSwgMjAyMy8wNi8yNS0yMDowMToxNSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDI1LjAgKE1hY2ludG9zaCkiIHhtcDpDcmVhdGVEYXRlPSIyMDI0LTAxLTAxVDAwOjAwOjAwKzA5OjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNC0wMS0wMVQwMDowMDowMCswOTowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNC0wMS0wMVQwMDowMDowMCswOTowMCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDoxIiB4bXBNTTpEb2N1bWVudElEPSJhZG9iZTpkb2NpZDpwaG90b3Nob3A6MSIgeG1wTU06T3JpZ2luYWxEb2N1bWVudElEPSJ4bXAuZGlkOjEiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIj4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDoxIiBzdEV2dDp3aGVuPSIyMDI0LTAxLTAxVDAwOjAwOjAwKzA5OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjUuMCAoTWFjaW50b3NoKSIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE%2BIDw%2FeHBhY2tldCBlbmQ9InIiPz6AAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
-<script>
-if('serviceWorker' in navigator){
-  const sw = `
-    self.addEventListener('install', e => {
-      e.waitUntil(caches.open('ts-v1').then(c => c.addAll([location.pathname])));
-    });
-    self.addEventListener('fetch', e => {
-      e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
-    });
-  `;
-  const blob = new Blob([sw], {type:'application/javascript'});
-  const swUrl = URL.createObjectURL(blob);
-  navigator.serviceWorker.register(swUrl).catch(()=>{});
-}
-</script>
+<title>PROJECT TS — Digital Twin v2.0</title>
 <style>
-
   :root {
     --bg: #020810;
     --panel: #060f1e;
@@ -37,10 +15,11 @@ if('serviceWorker' in navigator){
     --danger: #ff2255;
     --text: #c8e0f0;
     --muted: #3a6080;
+    --high: #00ff88;
+    --medium: #ffc800;
+    --low: #ff2255;
   }
-
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-
   body {
     background: var(--bg);
     color: var(--text);
@@ -50,7 +29,6 @@ if('serviceWorker' in navigator){
     flex-direction: column;
     overflow: hidden;
   }
-
   body::before {
     content:'';
     position:fixed; inset:0;
@@ -61,308 +39,164 @@ if('serviceWorker' in navigator){
     pointer-events:none; z-index:0;
   }
 
-  /* ===== HEADER ===== */
+  /* HEADER */
   .header {
-    flex-shrink: 0;
-    height: 48px;
-    background: var(--panel);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 14px;
-    position: relative;
-    z-index: 10;
+    flex-shrink: 0; height: 48px;
+    background: var(--panel); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px; position: relative; z-index: 10;
   }
-  .logo {
-    font-family: 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: 4px;
-    color: var(--accent);
-    text-shadow: 0 0 12px rgba(0,212,255,0.4);
-  }
-  .logo small {
-    display: block;
-    font-size: 8px;
-    letter-spacing: 1px;
-    color: var(--muted);
-    font-weight: 400;
-  }
-  .status {
-    font-family: 'Courier New', 'SF Mono', Menlo, monospace;
-    font-size: 9px;
-    color: var(--accent2);
-    text-align: right;
-  }
-  .dot {
-    display: inline-block;
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: var(--accent2);
-    animation: pulse 2s infinite;
-    vertical-align: middle;
-    margin-right: 3px;
-  }
+  .logo { font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:16px; letter-spacing:4px; color:var(--accent); text-shadow:0 0 12px rgba(0,212,255,0.4); }
+  .logo small { display:block; font-size:8px; letter-spacing:1px; color:var(--muted); font-weight:400; }
+  .status { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px; color:var(--accent2); text-align:right; }
+  .dot { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--accent2); animation:pulse 2s infinite; vertical-align:middle; margin-right:3px; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
 
-  /* ===== MAIN TABS (top) ===== */
-  .main-tabs {
-    flex-shrink: 0;
-    display: flex;
-    background: var(--panel);
-    border-bottom: 2px solid var(--border);
-    position: relative;
-    z-index: 10;
-  }
+  /* MAIN TABS */
+  .main-tabs { flex-shrink:0; display:flex; background:var(--panel); border-bottom:2px solid var(--border); position:relative; z-index:10; }
   .main-tab {
-    flex: 1;
-    padding: 11px 4px;
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    font-family: 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: all 0.2s;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -2px;
-    text-align: center;
+    flex:1; padding:11px 4px; background:transparent; border:none; color:var(--muted);
+    font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-size:12px; font-weight:600; letter-spacing:1.5px;
+    cursor:pointer; transition:all 0.2s; border-bottom:2px solid transparent; margin-bottom:-2px; text-align:center;
   }
-  .main-tab.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-    background: rgba(0,212,255,0.05);
-  }
+  .main-tab.active { color:var(--accent); border-bottom-color:var(--accent); background:rgba(0,212,255,0.05); }
 
-  /* ===== PAGE CONTENT ===== */
-  .page {
-    flex: 1;
-    overflow: hidden;
-    display: none;
-    flex-direction: column;
-    position: relative;
-    z-index: 1;
-  }
-  .page.active { display: flex; }
+  /* PAGES */
+  .page { flex:1; overflow:hidden; display:none; flex-direction:column; position:relative; z-index:1; }
+  .page.active { display:flex; }
 
-  /* ===== GRAPH PAGE ===== */
-  .graph-page {
-    padding: 10px 12px 8px;
-    gap: 8px;
-  }
-
-  /* site + week + chart-tab row */
-  .ctrl-row {
-    display: flex;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-  .chip-group { display: flex; gap: 3px; }
+  /* GRAPH PAGE */
+  .graph-page { padding:10px 12px 8px; gap:8px; }
+  .ctrl-row { display:flex; gap:5px; flex-shrink:0; flex-wrap:wrap; }
+  .chip-group { display:flex; gap:3px; }
   .chip {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    padding: 5px 8px;
-    cursor: pointer;
-    border-radius: 2px;
-    transition: all 0.15s;
-    white-space: nowrap;
+    background:transparent; border:1px solid var(--border); color:var(--muted);
+    font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-size:11px; font-weight:600; letter-spacing:1px;
+    padding:5px 8px; cursor:pointer; border-radius:2px; transition:all 0.15s; white-space:nowrap;
   }
-  .chip.active {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: rgba(0,212,255,0.1);
-  }
-  .chip.week.active { border-color: var(--accent2); color: var(--accent2); background: rgba(0,255,136,0.08); }
-  .divider { width: 1px; background: var(--border); flex-shrink: 0; }
+  .chip.active { border-color:var(--accent); color:var(--accent); background:rgba(0,212,255,0.1); }
+  .chip.week.active { border-color:var(--accent2); color:var(--accent2); background:rgba(0,255,136,0.08); }
+  .chip.mode.active { border-color:#ffc800; color:#ffc800; background:rgba(255,200,0,0.08); }
+  .divider { width:1px; background:var(--border); flex-shrink:0; }
+  canvas { flex:1; width:100%; min-height:0; display:block; }
 
-  canvas {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    display: block;
-  }
-
-  /* metrics */
-  .metrics {
-    display: grid;
-    grid-template-columns: repeat(5,1fr);
-    gap: 4px;
-    flex-shrink: 0;
-  }
-  .metric {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 5px 3px;
-    text-align: center;
-    border-radius: 2px;
-  }
+  /* METRICS */
+  .metrics { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; flex-shrink:0; }
+  .metric { background:var(--panel); border:1px solid var(--border); padding:5px 3px; text-align:center; border-radius:2px; }
   .metric-label { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:7px; color:var(--muted); letter-spacing:0.3px; margin-bottom:2px; }
   .metric-value { font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:17px; color:var(--accent); line-height:1; }
-  .metric-unit  { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:7px; color:var(--muted); margin-top:1px; }
-  .metric.good .metric-value  { color: var(--accent2); }
-  .metric.warn .metric-value  { color: var(--warn); }
-  .metric.danger .metric-value { color: var(--danger); }
+  .metric-unit { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:7px; color:var(--muted); margin-top:1px; }
+  .metric.good .metric-value { color:var(--accent2); }
+  .metric.warn .metric-value { color:var(--warn); }
+  .metric.danger .metric-value { color:var(--danger); }
 
-  /* run button */
-  .run-row {
-    flex-shrink: 0;
-    display: flex;
-    gap: 6px;
-  }
+  .run-row { flex-shrink:0; display:flex; gap:6px; }
   .run-btn {
-    flex: 1;
-    padding: 11px;
-    background: transparent;
-    border: 1px solid var(--accent2);
-    color: var(--accent2);
-    font-family: 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    cursor: pointer;
-    border-radius: 3px;
-    transition: all 0.2s;
+    flex:1; padding:11px; background:transparent; border:1px solid var(--accent2); color:var(--accent2);
+    font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-size:14px; font-weight:700; letter-spacing:3px;
+    cursor:pointer; border-radius:3px; transition:all 0.2s;
   }
-  .run-btn:active { background: rgba(0,255,136,0.1); }
-  .run-btn.running { opacity: 0.6; animation: blink 0.5s infinite; }
+  .run-btn:active { background:rgba(0,255,136,0.1); }
+  .run-btn.running { opacity:0.6; animation:blink 0.5s infinite; }
   @keyframes blink { 50%{opacity:0.3} }
 
-  /* ===== CONTROL PAGE ===== */
-  .control-page {
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: 12px 14px 24px;
-    gap: 0;
-  }
-  .control-page::-webkit-scrollbar { display: none; }
-
+  /* CONTROL PAGE */
+  .control-page { overflow-y:auto; -webkit-overflow-scrolling:touch; padding:12px 14px 24px; gap:0; }
+  .control-page::-webkit-scrollbar { display:none; }
   .s-title {
-    font-family: 'Courier New', 'SF Mono', Menlo, monospace;
-    font-size: 9px;
-    color: var(--muted);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 10px 0 8px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 10px;
+    font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px; color:var(--muted);
+    letter-spacing:2px; text-transform:uppercase; padding:10px 0 8px;
+    border-bottom:1px solid var(--border); margin-bottom:10px;
   }
-
-  .gene-row { margin-bottom: 16px; }
-  .gene-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 3px;
-  }
+  .gene-row { margin-bottom:16px; }
+  .gene-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:3px; }
   .gene-name { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:12px; color:var(--text); }
-  .badge {
-    font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px;
-    padding: 2px 6px; border-radius: 2px;
-  }
+  .badge { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px; padding:2px 6px; border-radius:2px; }
   .bd { background:rgba(0,255,136,0.12); color:var(--accent2); border:1px solid rgba(0,255,136,0.25); }
-  .bs { background:rgba(0,212,255,0.12); color:var(--accent);  border:1px solid rgba(0,212,255,0.25); }
-  .bi { background:rgba(255,107,53,0.12); color:var(--warn);   border:1px solid rgba(255,107,53,0.25); }
-
+  .bs { background:rgba(0,212,255,0.12); color:var(--accent); border:1px solid rgba(0,212,255,0.25); }
+  .bi { background:rgba(255,107,53,0.12); color:var(--warn); border:1px solid rgba(255,107,53,0.25); }
+  .bm { background:rgba(255,200,0,0.12); color:#ffc800; border:1px solid rgba(255,200,0,0.25); }
   .gene-desc { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px; color:var(--muted); margin-bottom:6px; }
-
-  input[type=range] {
-    width:100%; height:4px;
-    -webkit-appearance:none;
-    background:var(--border);
-    outline:none; cursor:pointer; border-radius:2px;
-  }
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance:none;
-    width:22px; height:22px; border-radius:50%;
-    background:var(--accent);
-    box-shadow:0 0 10px rgba(0,212,255,0.4);
-    cursor:pointer;
-    border:2px solid var(--bg);
-  }
-  .wi input[type=range]::-webkit-slider-thumb {
-    background:var(--warn);
-    box-shadow:0 0 10px rgba(255,107,53,0.4);
-  }
-  .gene-val {
-    font-family:'Courier New','SF Mono',Menlo,monospace; font-size:10px;
-    color:var(--accent); text-align:right; margin-top:3px;
-  }
+  input[type=range] { width:100%; height:4px; -webkit-appearance:none; background:var(--border); outline:none; cursor:pointer; border-radius:2px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px rgba(0,212,255,0.4); cursor:pointer; border:2px solid var(--bg); }
+  .wi input[type=range]::-webkit-slider-thumb { background:var(--warn); box-shadow:0 0 10px rgba(255,107,53,0.4); }
+  .wm input[type=range]::-webkit-slider-thumb { background:#ffc800; box-shadow:0 0 10px rgba(255,200,0,0.4); }
+  .gene-val { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:10px; color:var(--accent); text-align:right; margin-top:3px; }
   .wv { color:var(--warn) !important; }
+  .wmv { color:#ffc800 !important; }
 
-  /* cascade */
-  .cascade {
-    display:flex; align-items:center; gap:5px; flex-wrap:wrap;
-    padding:8px 10px;
-    background:rgba(0,0,0,0.3);
-    border:1px solid var(--border);
-    border-radius:3px;
-    margin-bottom:14px;
-    font-family:'Courier New','SF Mono',Menlo,monospace; font-size:10px;
-  }
+  /* CASCADE */
+  .cascade { display:flex; align-items:center; gap:5px; flex-wrap:wrap; padding:8px 10px; background:rgba(0,0,0,0.3); border:1px solid var(--border); border-radius:3px; margin-bottom:14px; font-family:'Courier New','SF Mono',Menlo,monospace; font-size:10px; }
   .cs { color:var(--muted); transition:color 0.3s; }
   .cs.on { color:var(--accent2); text-shadow:0 0 8px var(--accent2); }
   .ca { color:var(--border); }
 
-  /* data table in control page */
-  .table-wrap {
-    margin-top: 4px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    border: 1px solid var(--border);
-    border-radius: 3px;
+  /* DATA TABLE */
+  .table-wrap { margin-top:4px; overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--border); border-radius:3px; }
+  .table-wrap::-webkit-scrollbar { height:3px; }
+  .table-wrap::-webkit-scrollbar-thumb { background:var(--border); }
+  table { width:100%; border-collapse:collapse; min-width:600px; }
+  th { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px; color:var(--muted); letter-spacing:1px; padding:6px 8px; border-bottom:1px solid var(--border); background:var(--panel); text-align:left; white-space:nowrap; }
+  td { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:10px; color:var(--text); padding:6px 8px; border-bottom:1px solid rgba(10,32,64,0.5); white-space:nowrap; }
+  .tg { color:var(--accent2); } .tw { color:var(--warn); } .td { color:var(--danger); } .ta { color:var(--accent); }
+
+  /* MAP PAGE */
+  .map-page { overflow-y:auto; -webkit-overflow-scrolling:touch; padding:12px 14px 24px; }
+  .map-page::-webkit-scrollbar { display:none; }
+  .map-header { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px; color:var(--muted); letter-spacing:2px; padding:8px 0; border-bottom:1px solid var(--border); margin-bottom:12px; }
+  .map-section { margin-bottom:16px; }
+  .map-section-title { font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; padding:6px 10px; border-radius:3px; margin-bottom:8px; }
+  .map-high { background:rgba(0,255,136,0.12); color:var(--high); border:1px solid rgba(0,255,136,0.3); }
+  .map-medium { background:rgba(255,200,0,0.12); color:var(--medium); border:1px solid rgba(255,200,0,0.3); }
+  .map-low { background:rgba(255,34,85,0.12); color:var(--low); border:1px solid rgba(255,34,85,0.3); }
+  .gene-card {
+    background:var(--panel); border:1px solid var(--border); border-radius:3px;
+    padding:10px 12px; margin-bottom:6px; display:flex; align-items:center; gap:10px;
   }
-  .table-wrap::-webkit-scrollbar { height: 3px; }
-  .table-wrap::-webkit-scrollbar-thumb { background: var(--border); }
-  table { width:100%; border-collapse:collapse; min-width:480px; }
-  th {
-    font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px;
-    color:var(--muted); letter-spacing:1px;
-    padding:6px 8px; border-bottom:1px solid var(--border);
-    background:var(--panel); text-align:left; white-space:nowrap;
-  }
-  td {
-    font-family:'Courier New','SF Mono',Menlo,monospace; font-size:10px;
-    color:var(--text); padding:6px 8px;
-    border-bottom:1px solid rgba(10,32,64,0.5); white-space:nowrap;
-  }
-  .tg { color:var(--accent2); }
-  .tw { color:var(--warn); }
-  .td { color:var(--danger); }
-  .ta { color:var(--accent); }
+  .gene-card-name { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:13px; color:var(--text); font-weight:700; min-width:70px; }
+  .gene-card-score { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:11px; min-width:36px; }
+  .score-high { color:var(--high); }
+  .score-medium { color:var(--medium); }
+  .score-low { color:var(--low); }
+  .gene-card-info { flex:1; }
+  .gene-card-role { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px; color:var(--muted); }
+  .gene-card-ch { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:8px; color:var(--border); margin-top:2px; }
+  .stars { font-size:10px; letter-spacing:1px; }
+  .bar-wrap { width:80px; height:4px; background:var(--border); border-radius:2px; overflow:hidden; flex-shrink:0; }
+  .bar-fill { height:100%; border-radius:2px; }
+
+  /* FEASIBILITY CHECK */
+  .fc-box { background:rgba(0,0,0,0.3); border:1px solid var(--border); border-radius:3px; padding:10px 12px; margin-top:12px; }
+  .fc-title { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px; color:var(--muted); letter-spacing:2px; margin-bottom:10px; }
+  .fc-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .fc-label { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:10px; color:var(--text); min-width:100px; }
+  .fc-genes { flex:1; display:flex; gap:4px; flex-wrap:wrap; }
+  .fc-gene { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px; padding:2px 5px; border-radius:2px; }
+  .fc-gene.h { background:rgba(0,255,136,0.15); color:var(--high); }
+  .fc-gene.m { background:rgba(255,200,0,0.15); color:var(--medium); }
+  .fc-gene.l { background:rgba(255,34,85,0.15); color:var(--low); }
+  .fc-verdict { font-family:'Courier New','SF Mono',Menlo,monospace; font-size:9px; padding:2px 8px; border-radius:2px; flex-shrink:0; }
+  .fv-go { background:rgba(0,255,136,0.2); color:var(--high); border:1px solid rgba(0,255,136,0.3); }
+  .fv-med { background:rgba(255,200,0,0.2); color:var(--medium); border:1px solid rgba(255,200,0,0.3); }
+  .fv-warn { background:rgba(255,34,85,0.2); color:var(--low); border:1px solid rgba(255,34,85,0.3); }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <div class="header">
-  <div class="logo">
-    PROJECT TS
-    <small>DIGITAL TWIN SIMULATOR v1.0</small>
-  </div>
-  <div class="status">
-    <span class="dot"></span>ONLINE<br>
-    <span id="ts">--:--:--</span>
-  </div>
+  <div class="logo">PROJECT TS<small>DIGITAL TWIN SIMULATOR v2.0</small></div>
+  <div class="status"><span class="dot"></span>ONLINE<br><span id="ts">--:--:--</span></div>
 </div>
 
-<!-- MAIN TABS -->
 <div class="main-tabs">
   <button class="main-tab active" onclick="switchMain('graph',this)">GRAPH</button>
   <button class="main-tab" onclick="switchMain('control',this)">CONTROL</button>
   <button class="main-tab" onclick="switchMain('data',this)">DATA</button>
+  <button class="main-tab" onclick="switchMain('map',this)">MAP</button>
 </div>
 
-<!-- ===== GRAPH PAGE ===== -->
+<!-- GRAPH PAGE -->
 <div class="page graph-page active" id="page-graph">
-
   <div class="ctrl-row">
     <div class="chip-group">
       <button class="chip active" onclick="setTarget('face',this)">顔面</button>
@@ -376,228 +210,290 @@ if('serviceWorker' in navigator){
       <button class="chip week" onclick="setWeek(3,this)">W3</button>
       <button class="chip week" onclick="setWeek(4,this)">W4</button>
     </div>
-  </div>
-  <div class="ctrl-row" style="margin-top:4px;">
-    <div class="chip-group" style="flex:1;">
-      <button class="chip active" id="tab-expr" onclick="setTab('expression',this)" style="flex:1;">EXPRESSION</button>
-      <button class="chip" id="tab-casc" onclick="setTab('cascade',this)" style="flex:1;">CASCADE</button>
-      <button class="chip" id="tab-effc" onclick="setTab('efficacy',this)" style="flex:1;">EFFICACY</button>
+    <div class="divider"></div>
+    <div class="chip-group">
+      <button class="chip active" id="tab-expr" onclick="setTab('expression',this)">SKEL</button>
+      <button class="chip" id="tab-musc" onclick="setTab('muscle',this)">MUSC</button>
+      <button class="chip" id="tab-fat" onclick="setTab('fat',this)">FAT</button>
+      <button class="chip" id="tab-effc" onclick="setTab('efficacy',this)">EFFC</button>
     </div>
   </div>
-
   <canvas id="mainChart"></canvas>
-
   <div class="metrics">
-    <div class="metric good">
-      <div class="metric-label">EFFICACY</div>
-      <div class="metric-value" id="m-eff">--</div>
-      <div class="metric-unit">%</div>
-    </div>
-    <div class="metric">
-      <div class="metric-label">PIEZO1</div>
-      <div class="metric-value" id="m-p">--</div>
-      <div class="metric-unit">fold</div>
-    </div>
-    <div class="metric">
-      <div class="metric-label">RUNX2</div>
-      <div class="metric-value" id="m-r">--</div>
-      <div class="metric-unit">casc</div>
-    </div>
-    <div class="metric warn">
-      <div class="metric-label">RISK</div>
-      <div class="metric-value" id="m-risk">--</div>
-      <div class="metric-unit">/100</div>
-    </div>
-    <div class="metric good">
-      <div class="metric-label">FIX</div>
-      <div class="metric-value" id="m-fix">--</div>
-      <div class="metric-unit">%</div>
-    </div>
+    <div class="metric good"><div class="metric-label">EFFICACY</div><div class="metric-value" id="m-eff">--</div><div class="metric-unit">%</div></div>
+    <div class="metric"><div class="metric-label">IGF1</div><div class="metric-value" id="m-igf">--</div><div class="metric-unit">fold</div></div>
+    <div class="metric"><div class="metric-label">PPARG</div><div class="metric-value" id="m-pparg">--</div><div class="metric-unit">fold</div></div>
+    <div class="metric warn"><div class="metric-label">RISK</div><div class="metric-value" id="m-risk">--</div><div class="metric-unit">/100</div></div>
+    <div class="metric good"><div class="metric-label">FIX</div><div class="metric-value" id="m-fix">--</div><div class="metric-unit">%</div></div>
   </div>
-
   <div class="run-row">
     <button class="run-btn" id="runBtn" onclick="runSim()">▶ RUN SIMULATION</button>
   </div>
 </div>
 
-<!-- ===== CONTROL PAGE ===== -->
+<!-- CONTROL PAGE -->
 <div class="page control-page" id="page-control">
-
   <div class="cascade">
-    <span class="cs" id="cs1">BMP2</span>
-    <span class="ca">→</span>
-    <span class="cs" id="cs2">Smad</span>
-    <span class="ca">→</span>
-    <span class="cs" id="cs3">RUNX2</span>
-    <span class="ca">→</span>
-    <span class="cs" id="cs4">SIRT1</span>
+    <span class="cs" id="cs1">BMP2</span><span class="ca">→</span>
+    <span class="cs" id="cs2">Smad</span><span class="ca">→</span>
+    <span class="cs" id="cs3">RUNX2</span><span class="ca">→</span>
+    <span class="cs" id="cs4">SIRT1</span><span class="ca">|</span>
+    <span class="cs" id="cs5">IGF1</span><span class="ca">→</span>
+    <span class="cs" id="cs6">mTOR</span><span class="ca">→</span>
+    <span class="cs" id="cs7">筋肥大</span><span class="ca">|</span>
+    <span class="cs" id="cs8">LEP</span><span class="ca">→</span>
+    <span class="cs" id="cs9">PPARG</span>
   </div>
 
-  <div class="s-title">DIRECT LAYER — 直接操作可能</div>
-
+  <div class="s-title">CH.23 — SKELETAL DIRECT LAYER</div>
   <div class="gene-row">
-    <div class="gene-header">
-      <span class="gene-name">PIEZO1</span>
-      <span class="badge bd">1.16 DIRECT</span>
-    </div>
-    <div class="gene-desc">機械感知センサー / プロモーター全域（0〜600）介入可</div>
+    <div class="gene-header"><span class="gene-name">PIEZO1</span><span class="badge bd">1.16 DIRECT</span></div>
+    <div class="gene-desc">機械感知センサー / プロモーター全域（0〜600）</div>
     <input type="range" min="0" max="100" value="60" id="piezo1" oninput="upd('piezo1')">
     <div class="gene-val" id="v-piezo1">60 nmol</div>
   </div>
-
   <div class="gene-row">
-    <div class="gene-header">
-      <span class="gene-name">BMP2</span>
-      <span class="badge bd">1.12 DIRECT</span>
-    </div>
+    <div class="gene-header"><span class="gene-name">BMP2</span><span class="badge bd">1.12 DIRECT</span></div>
     <div class="gene-desc">骨形成仕上げ材 / 位置0〜80・100〜380</div>
     <input type="range" min="0" max="100" value="40" id="bmp2" oninput="upd('bmp2')">
     <div class="gene-val" id="v-bmp2">40 nmol</div>
   </div>
 
-  <div class="s-title">SEMI-DIRECT LAYER — 安全ゾーンのみ</div>
-
+  <div class="s-title">CH.23 — SKELETAL SEMI-DIRECT LAYER</div>
   <div class="gene-row">
-    <div class="gene-header">
-      <span class="gene-name">TET1</span>
-      <span class="badge bs">0.56 SEMI</span>
-    </div>
+    <div class="gene-header"><span class="gene-name">TET1</span><span class="badge bs">0.56 SEMI</span></div>
     <div class="gene-desc">DNAメチル化消去 / 安全ゾーン位置0〜80のみ</div>
     <input type="range" min="0" max="80" value="40" id="tet1" oninput="upd('tet1')">
     <div class="gene-val" id="v-tet1">40 nmol</div>
   </div>
-
   <div class="gene-row">
-    <div class="gene-header">
-      <span class="gene-name">KDM3A</span>
-      <span class="badge bs">0.59 SEMI</span>
-    </div>
+    <div class="gene-header"><span class="gene-name">KDM3A</span><span class="badge bs">0.59 SEMI</span></div>
     <div class="gene-desc">H3K9me2除去 / 基質認識ドメイン150〜230のみ</div>
     <input type="range" min="0" max="80" value="35" id="kdm3a" oninput="upd('kdm3a')">
     <div class="gene-val" id="v-kdm3a">35 nmol</div>
   </div>
 
-  <div class="s-title">INDIRECT LAYER — 過剰投与注意</div>
-
+  <div class="s-title">CH.23 — SKELETAL INDIRECT LAYER</div>
   <div class="gene-row wi">
-    <div class="gene-header">
-      <span class="gene-name">NMN → SIRT1</span>
-      <span class="badge bi">0.46 INDIRECT</span>
-    </div>
+    <div class="gene-header"><span class="gene-name">NMN → SIRT1</span><span class="badge bi">0.46 INDIRECT</span></div>
     <div class="gene-desc">NAD+経由でSIRT1を間接活性化 / 固定化の鍵</div>
     <input type="range" min="0" max="100" value="50" id="sirt1" oninput="upd('sirt1')">
     <div class="gene-val wv" id="v-sirt1">50 mg/kg</div>
   </div>
-
   <div class="gene-row wi">
-    <div class="gene-header">
-      <span class="gene-name">IL-1β → MMP13</span>
-      <span class="badge bi">0.21 INDIRECT</span>
-    </div>
+    <div class="gene-header"><span class="gene-name">IL-1β → MMP13</span><span class="badge bi">0.21 INDIRECT</span></div>
     <div class="gene-desc">微量投与で骨基質分解を誘導 / 過剰でRisk上昇</div>
     <input type="range" min="0" max="30" value="5" id="mmp13" oninput="upd('mmp13')">
     <div class="gene-val wv" id="v-mmp13">5 pg/mL</div>
   </div>
-
   <div class="gene-row wi">
-    <div class="gene-header">
-      <span class="gene-name">Relaxin → RXFP1</span>
-      <span class="badge bi">0.15 INDIRECT</span>
-    </div>
+    <div class="gene-header"><span class="gene-name">Relaxin → RXFP1</span><span class="badge bi">0.15 INDIRECT</span></div>
     <div class="gene-desc">骨盤じん帯弛緩 / 骨盤モードのみ有効</div>
     <input type="range" min="0" max="100" value="30" id="rxfp1" oninput="upd('rxfp1')">
     <div class="gene-val wv" id="v-rxfp1">30 ng/mL</div>
   </div>
 
-  <button class="run-btn" onclick="runSim();switchMain('graph',document.querySelector('.main-tab'))">
+  <div class="s-title">CH.24 — MUSCLE/FAT DIRECT LAYER</div>
+  <div class="gene-row">
+    <div class="gene-header"><span class="gene-name">LEP</span><span class="badge bd">1.32 DIRECT</span></div>
+    <div class="gene-desc">体脂肪センサー / 全域（0〜801）禁止ゾーンなし</div>
+    <input type="range" min="0" max="100" value="50" id="lep" oninput="upd('lep')">
+    <div class="gene-val" id="v-lep">50 nmol</div>
+  </div>
+  <div class="gene-row">
+    <div class="gene-header"><span class="gene-name">IGF1</span><span class="badge bd">1.28 DIRECT</span></div>
+    <div class="gene-desc">筋肥大の主ドライバー / 全域（位置480注意）</div>
+    <input type="range" min="0" max="100" value="50" id="igf1" oninput="upd('igf1')">
+    <div class="gene-val" id="v-igf1">50 nmol</div>
+  </div>
+  <div class="gene-row">
+    <div class="gene-header"><span class="gene-name">ADIPOQ</span><span class="badge bd">1.24 DIRECT</span></div>
+    <div class="gene-desc">脂肪代謝・インスリン感受性 / 位置0〜550</div>
+    <input type="range" min="0" max="100" value="40" id="adipoq" oninput="upd('adipoq')">
+    <div class="gene-val" id="v-adipoq">40 nmol</div>
+  </div>
+  <div class="gene-row">
+    <div class="gene-header"><span class="gene-name">FTO</span><span class="badge bd">1.18 DIRECT</span></div>
+    <div class="gene-desc">脂肪蓄積調節 / 位置0〜100・300〜654（中央禁止）</div>
+    <input type="range" min="0" max="100" value="40" id="fto" oninput="upd('fto')">
+    <div class="gene-val" id="v-fto">40 nmol</div>
+  </div>
+  <div class="gene-row">
+    <div class="gene-header"><span class="gene-name">PPARG</span><span class="badge bd">1.16 DIRECT</span></div>
+    <div class="gene-desc">脂肪細胞分化の主転写因子 / 位置0〜300・500〜799</div>
+    <input type="range" min="0" max="100" value="40" id="pparg" oninput="upd('pparg')">
+    <div class="gene-val" id="v-pparg">40 nmol</div>
+  </div>
+
+  <div class="s-title">CH.24 — MUSCLE/FAT MEDIUM LAYER</div>
+  <div class="gene-row wm">
+    <div class="gene-header"><span class="gene-name">ACTN3</span><span class="badge bm">0.96 MEDIUM</span></div>
+    <div class="gene-desc">筋繊維タイプ決定 / 位置0〜500のみ</div>
+    <input type="range" min="0" max="100" value="30" id="actn3" oninput="upd('actn3')">
+    <div class="gene-val wmv" id="v-actn3">30 nmol</div>
+  </div>
+
+  <div class="s-title">CH.24 — MUSCLE/FAT SEMI-DIRECT LAYER</div>
+  <div class="gene-row wi">
+    <div class="gene-header"><span class="gene-name">Catecholamine → ADRB3</span><span class="badge bi">0.67 SEMI</span></div>
+    <div class="gene-desc">脂肪燃焼スイッチ / カテコールアミン間接活性化</div>
+    <input type="range" min="0" max="100" value="30" id="adrb3" oninput="upd('adrb3')">
+    <div class="gene-val wv" id="v-adrb3">30 ng/mL</div>
+  </div>
+  <div class="gene-row wi">
+    <div class="gene-header"><span class="gene-name">Follistatin → MSTN</span><span class="badge bi">0.60 SEMI</span></div>
+    <div class="gene-desc">筋肉量抑制因子 / 安全ゾーン0〜150 + フォリスタチン間接</div>
+    <input type="range" min="0" max="100" value="30" id="mstn" oninput="upd('mstn')">
+    <div class="gene-val wv" id="v-mstn">30 ng/mL</div>
+  </div>
+
+  <button class="run-btn" style="margin-top:12px" onclick="runSim();switchMain('graph',document.querySelectorAll('.main-tab')[0])">
     ▶ RUN → GRAPH
   </button>
-
 </div>
 
-<!-- ===== DATA PAGE ===== -->
-<div class="page" id="page-data" style="padding:10px 10px 16px; overflow:hidden; flex-direction:column; gap:8px;">
-  <div style="font-family:'Courier New','SF Mono',Menlo,monospace;font-size:10px;color:var(--muted);letter-spacing:1px;flex-shrink:0;">
-    28-DAY SIMULATION LOG
-  </div>
+<!-- DATA PAGE -->
+<div class="page" id="page-data" style="padding:10px 10px 16px;overflow:hidden;flex-direction:column;gap:8px;">
+  <div style="font-family:'Courier New','SF Mono',Menlo,monospace;font-size:10px;color:var(--muted);letter-spacing:1px;flex-shrink:0;">28-DAY SIMULATION LOG — 17 GENES</div>
   <div class="table-wrap" style="flex:1;overflow-y:auto;">
     <table>
       <thead>
         <tr>
-          <th>DAY</th>
-          <th>PIEZO1</th>
-          <th>BMP2</th>
-          <th>RUNX2</th>
-          <th>SIRT1</th>
-          <th>MMP13</th>
-          <th>EFFICACY</th>
-          <th>RISK</th>
-          <th>FIX%</th>
-          <th>STATUS</th>
+          <th>DAY</th><th>PIEZO1</th><th>BMP2</th><th>IGF1</th><th>PPARG</th><th>LEP</th><th>MSTN</th><th>EFFICACY</th><th>RISK</th><th>FIX%</th><th>STATUS</th>
         </tr>
       </thead>
       <tbody id="tbody">
-        <tr><td colspan="10" style="text-align:center;color:var(--muted);padding:20px;">— RUN SIMULATION —</td></tr>
+        <tr><td colspan="11" style="text-align:center;color:var(--muted);padding:20px;">— RUN SIMULATION —</td></tr>
       </tbody>
     </table>
+  </div>
+</div>
+
+<!-- MAP PAGE -->
+<div class="page map-page" id="page-map">
+  <div class="map-header">DESIGNABILITY MAP — 17 GENES / CH.23 + CH.24</div>
+
+  <div class="map-section">
+    <div class="map-section-title map-high">HIGH — Evo Score 1.0+ / 直接操作層（8遺伝子）</div>
+    <div id="map-high"></div>
+  </div>
+  <div class="map-section">
+    <div class="map-section-title map-medium">MEDIUM — Evo Score 0.5〜0.99 / 中間・準直接層（5遺伝子）</div>
+    <div id="map-medium"></div>
+  </div>
+  <div class="map-section">
+    <div class="map-section-title map-low">LOW — Evo Score 0.5未満 / 間接制御層（4遺伝子）</div>
+    <div id="map-low"></div>
+  </div>
+
+  <div class="fc-box">
+    <div class="fc-title">FEASIBILITY CHECK — 部位別設計可能性評価</div>
+    <div id="fc-rows"></div>
   </div>
 </div>
 
 <script>
 // ===== STATE =====
 let target='face', week=1, tab='expression', simData=null, af=null, prog=0;
-
-// timestamp
 setInterval(()=>{ document.getElementById('ts').textContent=new Date().toLocaleTimeString('ja-JP'); },1000);
+
+// ===== GENE DATA =====
+const GENES = [
+  { name:'LEP',    score:1.32, ch:'CH.24', layer:'HIGH',   role:'体脂肪センサー・エネルギー収支',     stars:5 },
+  { name:'IGF1',   score:1.28, ch:'CH.24', layer:'HIGH',   role:'筋肥大の主ドライバー',               stars:5 },
+  { name:'ADIPOQ', score:1.24, ch:'CH.24', layer:'HIGH',   role:'脂肪代謝・インスリン感受性',         stars:5 },
+  { name:'FTO',    score:1.18, ch:'CH.24', layer:'HIGH',   role:'脂肪蓄積量の調節',                   stars:4 },
+  { name:'PPARG',  score:1.16, ch:'CH.24', layer:'HIGH',   role:'脂肪細胞分化の主転写因子',           stars:4 },
+  { name:'PIEZO1', score:1.16, ch:'CH.23', layer:'HIGH',   role:'骨格の機械感知センサー',             stars:4 },
+  { name:'SRY',    score:1.14, ch:'CH.23', layer:'HIGH',   role:'性決定の実行者',                     stars:4 },
+  { name:'BMP2',   score:1.12, ch:'CH.23', layer:'HIGH',   role:'骨形成促進・形状変更後の仕上げ',     stars:4 },
+  { name:'ACTN3',  score:0.96, ch:'CH.24', layer:'MEDIUM', role:'筋繊維タイプ（速筋/遅筋）決定',      stars:3 },
+  { name:'ADRB3',  score:0.67, ch:'CH.24', layer:'MEDIUM', role:'脂肪燃焼スイッチ',                   stars:3 },
+  { name:'MSTN',   score:0.60, ch:'CH.24', layer:'MEDIUM', role:'筋肉量抑制因子',                     stars:3 },
+  { name:'KDM3A',  score:0.59, ch:'CH.23', layer:'MEDIUM', role:'H3K9me2除去・SRYスイッチOFF',       stars:2 },
+  { name:'TET1',   score:0.56, ch:'CH.23', layer:'MEDIUM', role:'DNAメチル化消去・最上流制御',        stars:2 },
+  { name:'SIRT1',  score:0.46, ch:'CH.23', layer:'LOW',    role:'クロマチン固定化・ゲノム安定化',     stars:2 },
+  { name:'MMP13',  score:0.21, ch:'CH.23', layer:'LOW',    role:'骨基質分解・肩幅縮小の実行酵素',     stars:1 },
+  { name:'RXFP1',  score:0.15, ch:'CH.23', layer:'LOW',    role:'骨盤じん帯弛緩・ワイドニング',       stars:1 },
+  { name:'RUNX2',  score:0.09, ch:'CH.23', layer:'LOW',    role:'骨芽細胞分化・固定化の主転写因子',   stars:1 },
+];
+
+const FC_DATA = [
+  { label:'脂肪分布全身', genes:[{n:'LEP',l:'h'},{n:'PPARG',l:'h'},{n:'ADIPOQ',l:'h'},{n:'FTO',l:'h'}], verdict:'GO', vc:'fv-go' },
+  { label:'筋肉量制御',   genes:[{n:'IGF1',l:'h'},{n:'MSTN',l:'m'}], verdict:'GO', vc:'fv-go' },
+  { label:'顔面骨格',     genes:[{n:'PIEZO1',l:'h'},{n:'BMP2',l:'h'},{n:'TET1',l:'m'}], verdict:'GO', vc:'fv-go' },
+  { label:'筋繊維変換',   genes:[{n:'ACTN3',l:'m'},{n:'ADRB3',l:'m'}], verdict:'+1W', vc:'fv-med' },
+  { label:'骨盤ワイド',   genes:[{n:'PIEZO1',l:'h'},{n:'BMP2',l:'h'},{n:'RXFP1',l:'l'}], verdict:'+1W', vc:'fv-med' },
+  { label:'肩幅縮小',     genes:[{n:'PIEZO1',l:'h'},{n:'BMP2',l:'h'},{n:'MMP13',l:'l'}], verdict:'CAUTION', vc:'fv-warn' },
+  { label:'骨格固定化',   genes:[{n:'BMP2',l:'h'},{n:'RUNX2',l:'l'},{n:'SIRT1',l:'l'}], verdict:'CAUTION', vc:'fv-warn' },
+];
+
+// Build MAP
+function buildMap() {
+  ['HIGH','MEDIUM','LOW'].forEach(layer => {
+    const el = document.getElementById('map-'+layer.toLowerCase());
+    GENES.filter(g=>g.layer===layer).forEach(g => {
+      const maxScore = 1.4;
+      const pct = Math.min(100, (g.score / maxScore) * 100);
+      const sc = layer==='HIGH'?'score-high':layer==='MEDIUM'?'score-medium':'score-low';
+      const bc = layer==='HIGH'?'#00ff88':layer==='MEDIUM'?'#ffc800':'#ff2255';
+      const stars = '★'.repeat(g.stars) + '☆'.repeat(5-g.stars);
+      el.innerHTML += `
+        <div class="gene-card">
+          <div class="gene-card-name">${g.name}</div>
+          <div class="gene-card-score ${sc}">${g.score}</div>
+          <div class="gene-card-info">
+            <div class="gene-card-role">${g.role}</div>
+            <div class="gene-card-ch">${g.ch} | <span style="color:${bc}">${stars}</span></div>
+          </div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%;background:${bc};"></div></div>
+        </div>`;
+    });
+  });
+
+  // Feasibility rows
+  const fcEl = document.getElementById('fc-rows');
+  FC_DATA.forEach(fc => {
+    const genesHtml = fc.genes.map(g=>`<span class="fc-gene ${g.l}">${g.n}</span>`).join('');
+    fcEl.innerHTML += `
+      <div class="fc-row">
+        <div class="fc-label">${fc.label}</div>
+        <div class="fc-genes">${genesHtml}</div>
+        <div class="fc-verdict ${fc.vc}">${fc.verdict}</div>
+      </div>`;
+  });
+}
+buildMap();
 
 // ===== NAVIGATION =====
 function switchMain(id, el) {
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.main-tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('page-'+id).classList.add('active');
-  // find matching tab button
   document.querySelectorAll('.main-tab').forEach(t=>{
-    if(t.textContent.trim().toLowerCase()===id || (id==='graph'&&t.textContent.includes('GRAPH')) || (id==='control'&&t.textContent.includes('CONTROL')) || (id==='data'&&t.textContent.includes('DATA'))) t.classList.add('active');
+    if((id==='graph'&&t.textContent.includes('GRAPH'))||(id==='control'&&t.textContent.includes('CONTROL'))||(id==='data'&&t.textContent.includes('DATA'))||(id==='map'&&t.textContent.includes('MAP'))) t.classList.add('active');
   });
-  if(id==='graph' && simData) { setTimeout(()=>drawChart(simData),50); }
+  if(id==='graph' && simData) setTimeout(()=>drawChart(simData),50);
 }
 
-// target chips
-document.querySelectorAll('#page-graph .ctrl-row .chip-group:nth-child(1) .chip').forEach(b=>{
-  b.onclick=function(){ setTarget(this.dataset.t||['face','pelvis','shoulder'][[...this.parentElement.children].indexOf(this)],this); };
-});
-function setTarget(t,el){
-  target=t;
-  document.querySelectorAll('.chip:not(.week):not(#tab-expr):not(#tab-casc):not(#tab-effc)').forEach(b=>b.classList.remove('active'));
-  if(el) el.classList.add('active');
-  if(simData) runSim();
-}
-function setWeek(w,el){
-  week=w;
-  document.querySelectorAll('.chip.week').forEach(b=>b.classList.remove('active'));
-  if(el) el.classList.add('active');
-}
-function setTab(t,el){
-  tab=t;
-  ['tab-expr','tab-casc','tab-effc'].forEach(id=>document.getElementById(id).classList.remove('active'));
-  if(el) el.classList.add('active');
-  if(simData) drawChart(simData);
-}
+function setTarget(t,el){ target=t; document.querySelectorAll('.chip:not(.week)').forEach(b=>{ if(['顔面','骨盤','肩幅'].includes(b.textContent)) b.classList.remove('active'); }); if(el) el.classList.add('active'); if(simData) runSim(); }
+function setWeek(w,el){ week=w; document.querySelectorAll('.chip.week').forEach(b=>b.classList.remove('active')); if(el) el.classList.add('active'); }
+function setTab(t,el){ tab=t; ['tab-expr','tab-musc','tab-fat','tab-effc'].forEach(id=>{ const e=document.getElementById(id); if(e) e.classList.remove('active'); }); if(el) el.classList.add('active'); if(simData) drawChart(simData); }
 
 // ===== SLIDERS =====
-const units={piezo1:'nmol',bmp2:'nmol',tet1:'nmol',kdm3a:'nmol',sirt1:'mg/kg',mmp13:'pg/mL',rxfp1:'ng/mL'};
-function upd(id){
-  const v=document.getElementById(id).value;
-  document.getElementById('v-'+id).textContent=v+' '+units[id];
-  updCascade();
-}
+const units={piezo1:'nmol',bmp2:'nmol',tet1:'nmol',kdm3a:'nmol',sirt1:'mg/kg',mmp13:'pg/mL',rxfp1:'ng/mL',lep:'nmol',igf1:'nmol',adipoq:'nmol',fto:'nmol',pparg:'nmol',actn3:'nmol',adrb3:'ng/mL',mstn:'ng/mL'};
+function upd(id){ const v=document.getElementById(id).value; document.getElementById('v-'+id).textContent=v+' '+units[id]; updCascade(); }
 function updCascade(){
   const b=+document.getElementById('bmp2').value, s=+document.getElementById('sirt1').value;
+  const ig=+document.getElementById('igf1').value, lp=+document.getElementById('lep').value, pp=+document.getElementById('pparg').value;
   ['cs1','cs2','cs3'].forEach(id=>document.getElementById(id).className='cs'+(b>20?' on':''));
   document.getElementById('cs4').className='cs'+(s>20?' on':'');
+  ['cs5','cs6','cs7'].forEach(id=>document.getElementById(id).className='cs'+(ig>20?' on':''));
+  document.getElementById('cs8').className='cs'+(lp>20?' on':'');
+  document.getElementById('cs9').className='cs'+(pp>20?' on':'');
 }
 
-// ===== SIMULATION (ODE) =====
+// ===== SIMULATION =====
 function simulate(){
   const p={
     piezo1:+document.getElementById('piezo1').value/100,
@@ -607,14 +503,27 @@ function simulate(){
     sirt1: +document.getElementById('sirt1').value/100,
     mmp13: +document.getElementById('mmp13').value/30,
     rxfp1: +document.getElementById('rxfp1').value/100,
+    lep:   +document.getElementById('lep').value/100,
+    igf1:  +document.getElementById('igf1').value/100,
+    adipoq:+document.getElementById('adipoq').value/100,
+    fto:   +document.getElementById('fto').value/100,
+    pparg: +document.getElementById('pparg').value/100,
+    actn3: +document.getElementById('actn3').value/100,
+    adrb3: +document.getElementById('adrb3').value/100,
+    mstn:  +document.getElementById('mstn').value/100,
   };
   const mod={face:{pi:1.0,b:1.0,m:0.8,r:0.0},pelvis:{pi:0.9,b:0.9,m:0.6,r:1.0},shoulder:{pi:0.8,b:0.8,m:1.2,r:0.0}}[target];
   const data=[];
-  let plasticity=0,piezoExp=0,bmp2Exp=0,runx2=0,sirt1Act=0,mmp13Act=0,efficacy=0,fixRate=0;
+  let plasticity=0,piezoExp=0,bmp2Exp=0,runx2=0,sirt1Act=0,mmp13Act=0;
+  let igf1Exp=0,ppargExp=0,lepAct=0,adipoqAct=0,ftoInh=0,actn3Act=0,mstnInh=0,fatRedist=0,muscleGain=0;
+  let efficacy=0,fixRate=0;
+
   for(let d=0;d<=28;d++){
     const wk=Math.ceil((d+1)/7);
     const g1=wk>=1?1:0,g2=wk>=2?1:0,g3=wk>=3?1:0;
     const t=d/28;
+
+    // Skeletal cascade
     const rankl=p.tet1*g1*Math.min(1,t*6);
     mmp13Act+=(p.mmp13*mod.m*g1*0.8-mmp13Act)*0.1;
     plasticity=Math.min(1,rankl*0.6+mmp13Act*0.4);
@@ -623,13 +532,41 @@ function simulate(){
     runx2+=(bmp2Exp*0.85*0.9-runx2)*0.06;
     sirt1Act+=(p.sirt1*g3*0.8-sirt1Act)*0.07;
     const rxEff=p.rxfp1*mod.r*g2;
-    const shape=piezoExp*0.7+p.bmp2*mod.b*g2*0.3;
     fixRate=Math.min(100,runx2*sirt1Act*120*(g3?1:0));
-    efficacy+=(( shape*0.4+fixRate/100*0.4+rxEff*0.2)*100-efficacy)*0.05;
+
+    // Muscle cascade
+    mstnInh+=(p.mstn*g1*0.7-mstnInh)*0.09;
+    igf1Exp+=(p.igf1*g2*(1+mstnInh*0.5)-igf1Exp)*0.1;
+    actn3Act+=(p.actn3*g2*0.8-actn3Act)*0.07;
+    muscleGain=Math.min(100,(igf1Exp*0.7+actn3Act*0.3)*100*g2);
+
+    // Fat cascade
+    lepAct+=(p.lep*g1*0.9-lepAct)*0.08;
+    ppargExp+=(p.pparg*g2*(0.8+lepAct*0.3)-ppargExp)*0.1;
+    adipoqAct+=(p.adipoq*g2*0.85-adipoqAct)*0.09;
+    ftoInh+=(p.fto*g2*0.8-ftoInh)*0.1;
+    const adrb3Act=p.adrb3*g3*0.75;
+    fatRedist=Math.min(100,(ppargExp*0.4+lepAct*0.3+ftoInh*0.2+adrb3Act*0.1)*100);
+
+    const skeletalEff=(piezoExp*0.7+p.bmp2*mod.b*g2*0.3+rxEff*0.2)*100;
+    efficacy+=((skeletalEff*0.4+muscleGain*0.3+fatRedist*0.3)-efficacy)*0.05;
     efficacy=Math.max(0,Math.min(100,efficacy));
-    const risk=Math.min(100,(p.mmp13>0.7?(p.mmp13-0.7)*80:0)+(p.piezo1>0.85?(p.piezo1-0.85)*60:0)+(p.rxfp1>0.8&&target!=='pelvis'?p.rxfp1*30:0))*(1-fixRate/200);
+
+    const risk=Math.min(100,
+      (p.mmp13>0.7?(p.mmp13-0.7)*80:0)+
+      (p.piezo1>0.85?(p.piezo1-0.85)*60:0)+
+      (p.rxfp1>0.8&&target!=='pelvis'?p.rxfp1*30:0)+
+      (p.igf1>0.9?(p.igf1-0.9)*40:0)+
+      (p.mstn>0.8?(p.mstn-0.8)*30:0)
+    )*(1-fixRate/200);
+
     const st=d===0?'INIT':efficacy>80&&risk<20?'OPTIMAL':efficacy>60&&risk<40?'NOMINAL':risk>60?'ALERT':efficacy<30&&d>14?'LOW':'RUNNING';
-    data.push({day:d,piezoExp:+(piezoExp*10).toFixed(2),bmp2Exp:+(bmp2Exp*10).toFixed(2),runx2:+(runx2*10).toFixed(2),sirt1Act:+(sirt1Act*10).toFixed(2),mmp13Act:+(mmp13Act*10).toFixed(2),efficacy:+efficacy.toFixed(1),risk:+risk.toFixed(1),fixRate:+fixRate.toFixed(1),st});
+    data.push({day:d,
+      piezoExp:+(piezoExp*10).toFixed(2),bmp2Exp:+(bmp2Exp*10).toFixed(2),
+      igf1Exp:+(igf1Exp*10).toFixed(2),ppargExp:+(ppargExp*10).toFixed(2),
+      lepAct:+(lepAct*10).toFixed(2),mstnInh:+(mstnInh*10).toFixed(2),
+      muscleGain:+muscleGain.toFixed(1),fatRedist:+fatRedist.toFixed(1),
+      efficacy:+efficacy.toFixed(1),risk:+risk.toFixed(1),fixRate:+fixRate.toFixed(1),st});
   }
   return data;
 }
@@ -666,7 +603,6 @@ function drawChart(data,limit){
   const w=W-pad.l-pad.r,h=H-pad.t-pad.b;
   ctx.clearRect(0,0,W,H);
 
-  // grid
   ctx.strokeStyle='rgba(10,32,64,0.9)'; ctx.lineWidth=1;
   for(let i=0;i<=5;i++){
     const y=pad.t+h*i/5;
@@ -715,24 +651,32 @@ function drawChart(data,limit){
     line(data.map(d=>d.bmp2Exp*10),'#ffc800',100,[4,4]);
     line(data.map(d=>d.risk),'#ff2255',100,[2,6]);
     legend([['EFF','#00d4ff'],['PIEZO1','#00ff88'],['BMP2','#ffc800'],['RISK','#ff2255']]);
-  } else if(tab==='cascade'){
-    fill(data.map(d=>d.runx2*10),'rgba(0,255,136,0.04)');
-    line(data.map(d=>d.bmp2Exp*10),'#ffc800');
-    line(data.map(d=>d.runx2*10),'#00ff88');
-    line(data.map(d=>d.sirt1Act*10),'#ff6b35');
-    line(data.map(d=>d.mmp13Act*10),'#c864ff',100,[3,3]);
-    legend([['BMP2','#ffc800'],['RUNX2','#00ff88'],['SIRT1','#ff6b35'],['MMP13','#c864ff']]);
+  } else if(tab==='muscle'){
+    fill(data.map(d=>d.muscleGain),'rgba(0,255,136,0.05)');
+    line(data.map(d=>d.muscleGain),'#00ff88');
+    line(data.map(d=>d.igf1Exp*10),'#00d4ff');
+    line(data.map(d=>d.mstnInh*10),'#ffc800',100,[4,4]);
+    line(data.map(d=>d.risk),'#ff2255',100,[2,6]);
+    legend([['MUSCLE','#00ff88'],['IGF1','#00d4ff'],['MSTN-INH','#ffc800'],['RISK','#ff2255']]);
+  } else if(tab==='fat'){
+    fill(data.map(d=>d.fatRedist),'rgba(255,200,0,0.05)');
+    line(data.map(d=>d.fatRedist),'#ffc800');
+    line(data.map(d=>d.ppargExp*10),'#c864ff');
+    line(data.map(d=>d.lepAct*10),'#00d4ff');
+    line(data.map(d=>d.risk),'#ff2255',100,[2,6]);
+    legend([['FAT-REDIST','#ffc800'],['PPARG','#c864ff'],['LEP','#00d4ff'],['RISK','#ff2255']]);
   } else {
     fill(data.map(d=>d.efficacy),'rgba(0,212,255,0.06)');
     fill(data.map(d=>d.fixRate),'rgba(0,255,136,0.04)');
     line(data.map(d=>d.efficacy),'#00d4ff');
     line(data.map(d=>d.fixRate),'#00ff88');
+    line(data.map(d=>d.muscleGain),'#ffc800',100,[4,4]);
     line(data.map(d=>d.risk),'#ff2255',100,[2,4]);
     const y80=toY(80);
     ctx.beginPath(); ctx.strokeStyle='rgba(0,255,136,0.25)'; ctx.setLineDash([4,4]); ctx.lineWidth=1;
     ctx.moveTo(pad.l,y80); ctx.lineTo(pad.l+w,y80); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle='rgba(0,255,136,0.45)'; ctx.font='8px Courier New'; ctx.fillText('TARGET 80%',pad.l+4,y80-3);
-    legend([['EFF','#00d4ff'],['FIX%','#00ff88'],['RISK','#ff2255']]);
+    legend([['EFF','#00d4ff'],['FIX%','#00ff88'],['MUSCLE','#ffc800'],['RISK','#ff2255']]);
   }
 }
 
@@ -740,8 +684,8 @@ function updateMetrics(d){
   const e=d.efficacy,r=d.risk;
   document.getElementById('m-eff').textContent=e.toFixed(0);
   document.getElementById('m-eff').parentElement.className='metric '+(e>=80?'good':e>=60?'':'warn');
-  document.getElementById('m-p').textContent=d.piezoExp.toFixed(1);
-  document.getElementById('m-r').textContent=d.runx2.toFixed(1);
+  document.getElementById('m-igf').textContent=d.igf1Exp.toFixed(1);
+  document.getElementById('m-pparg').textContent=d.ppargExp.toFixed(1);
   document.getElementById('m-risk').textContent=r.toFixed(0);
   document.getElementById('m-risk').parentElement.className='metric '+(r>=60?'danger':r>=30?'warn':'');
   document.getElementById('m-fix').textContent=d.fixRate.toFixed(0);
@@ -754,8 +698,8 @@ function updateTable(data){
     const sc=d.st==='OPTIMAL'?'tg':d.st==='ALERT'?'td':d.st==='RUNNING'?'ta':'';
     return `<tr>
       <td class="ta">D${String(d.day).padStart(2,'0')}</td>
-      <td>${d.piezoExp}x</td><td>${d.bmp2Exp}x</td><td>${d.runx2}x</td>
-      <td>${d.sirt1Act}x</td><td>${d.mmp13Act}x</td>
+      <td>${d.piezoExp}x</td><td>${d.bmp2Exp}x</td>
+      <td>${d.igf1Exp}x</td><td>${d.ppargExp}x</td><td>${d.lepAct}x</td><td>${d.mstnInh}x</td>
       <td class="${ec}">${d.efficacy}%</td>
       <td class="${rc}">${d.risk}</td>
       <td class="${d.fixRate>=80?'tg':''}">${d.fixRate}%</td>
