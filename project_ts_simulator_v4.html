@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PROJECT TS — Digital Twin v4.0</title>
+<style>
+  :root {
+    --bg: #020810; --panel: #060f1e; --border: #0a2040;
+    --accent: #00d4ff; --accent2: #00ff88; --warn: #ff6b35; --danger: #ff2255;
+    --text: #c8e0f0; --muted: #3a6080;
+    --high: #00ff88; --medium: #ffc800; --low: #ff2255;
+    --skin: #c864ff; --organ: #ff9f40;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,'Hiragino Sans','Yu Gothic',sans-serif; height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+  body::before { content:''; position:fixed; inset:0; background-image:linear-gradient(rgba(0,180,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,0.025) 1px,transparent 1px); background-size:32px 32px; pointer-events:none; z-index:0; }
+
+  .header { flex-shrink:0; height:48px; background:var(--panel); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 14px; position:relative; z-index:10; }
+  .logo { font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:16px; letter-spacing:4px; color:var(--accent); text-shadow:0 0 12px rgba(0,212,255,0.4); }
+  .logo small { display:block; font-size:8px; letter-spacing:1px; color:var(--muted); font-weight:400; }
+  .status { font-family:'Courier New',monospace; font-size:9px; color:var(--accent2); text-align:right; }
+  .dot { display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--accent2); animation:pulse 2s infinite; vertical-align:middle; margin-right:3px; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  .main-tabs { flex-shrink:0; display:flex; background:var(--panel); border-bottom:2px solid var(--border); position:relative; z-index:10; }
+  .main-tab { flex:1; padding:11px 2px; background:transparent; border:none; color:var(--muted); font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-size:11px; font-weight:600; letter-spacing:1px; cursor:pointer; transition:all 0.2s; border-bottom:2px solid transparent; margin-bottom:-2px; text-align:center; }
+  .main-tab.active { color:var(--accent); border-bottom-color:var(--accent); background:rgba(0,212,255,0.05); }
+
+  .page { flex:1; overflow:hidden; display:none; flex-direction:column; position:relative; z-index:1; }
+  .page.active { display:flex; }
+
+  .graph-page { padding:10px 12px 8px; gap:8px; }
+  .ctrl-row { display:flex; gap:5px; flex-shrink:0; flex-wrap:wrap; }
+  .chip-group { display:flex; gap:3px; }
+  .chip { background:transparent; border:1px solid var(--border); color:var(--muted); font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-size:11px; font-weight:600; letter-spacing:1px; padding:5px 8px; cursor:pointer; border-radius:2px; transition:all 0.15s; white-space:nowrap; }
+  .chip.active { border-color:var(--accent); color:var(--accent); background:rgba(0,212,255,0.1); }
+  .chip.week.active { border-color:var(--accent2); color:var(--accent2); background:rgba(0,255,136,0.08); }
+  .divider { width:1px; background:var(--border); flex-shrink:0; }
+  canvas { flex:1; width:100%; min-height:0; display:block; }
+
+  .metrics { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; flex-shrink:0; }
+  .metric { background:var(--panel); border:1px solid var(--border); padding:5px 3px; text-align:center; border-radius:2px; }
+  .metric-label { font-family:'Courier New',monospace; font-size:7px; color:var(--muted); letter-spacing:0.3px; margin-bottom:2px; }
+  .metric-value { font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:17px; color:var(--accent); line-height:1; }
+  .metric-unit { font-family:'Courier New',monospace; font-size:7px; color:var(--muted); margin-top:1px; }
+  .metric.good .metric-value { color:var(--accent2); }
+  .metric.warn .metric-value { color:var(--warn); }
+  .metric.danger .metric-value { color:var(--danger); }
+
+  .run-row { flex-shrink:0; display:flex; gap:6px; }
+  .run-btn { flex:1; padding:11px; background:transparent; border:1px solid var(--accent2); color:var(--accent2); font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-size:14px; font-weight:700; letter-spacing:3px; cursor:pointer; border-radius:3px; transition:all 0.2s; }
+  .run-btn:active { background:rgba(0,255,136,0.1); }
+  .run-btn.running { opacity:0.6; animation:blink 0.5s infinite; }
+  @keyframes blink { 50%{opacity:0.3} }
+
+  .control-page { overflow-y:auto; -webkit-overflow-scrolling:touch; padding:12px 14px 24px; }
+  .control-page::-webkit-scrollbar { display:none; }
+  .s-title { font-family:'Courier New',monospace; font-size:9px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; padding:10px 0 8px; border-bottom:1px solid var(--border); margin-bottom:10px; }
+  .gene-row { margin-bottom:16px; }
+  .gene-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:3px; }
+  .gene-name { font-family:'Courier New',monospace; font-size:12px; color:var(--text); }
+  .badge { font-family:'Courier New',monospace; font-size:9px; padding:2px 6px; border-radius:2px; }
+  .bd { background:rgba(0,255,136,0.12); color:var(--accent2); border:1px solid rgba(0,255,136,0.25); }
+  .bs { background:rgba(0,212,255,0.12); color:var(--accent); border:1px solid rgba(0,212,255,0.25); }
+  .bi { background:rgba(255,107,53,0.12); color:var(--warn); border:1px solid rgba(255,107,53,0.25); }
+  .bm { background:rgba(255,200,0,0.12); color:#ffc800; border:1px solid rgba(255,200,0,0.25); }
+  .bp { background:rgba(200,100,255,0.12); color:#c864ff; border:1px solid rgba(200,100,255,0.25); }
+  .bo { background:rgba(255,159,64,0.12); color:var(--organ); border:1px solid rgba(255,159,64,0.25); }
+  .gene-desc { font-family:'Courier New',monospace; font-size:9px; color:var(--muted); margin-bottom:6px; }
+  input[type=range] { width:100%; height:4px; -webkit-appearance:none; background:var(--border); outline:none; cursor:pointer; border-radius:2px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px rgba(0,212,255,0.4); cursor:pointer; border:2px solid var(--bg); }
+  .wi input[type=range]::-webkit-slider-thumb { background:var(--warn); box-shadow:0 0 10px rgba(255,107,53,0.4); }
+  .wm input[type=range]::-webkit-slider-thumb { background:#ffc800; box-shadow:0 0 10px rgba(255,200,0,0.4); }
+  .wp input[type=range]::-webkit-slider-thumb { background:#c864ff; box-shadow:0 0 10px rgba(200,100,255,0.4); }
+  .wo input[type=range]::-webkit-slider-thumb { background:var(--organ); box-shadow:0 0 10px rgba(255,159,64,0.4); }
+  .gene-val { font-family:'Courier New',monospace; font-size:10px; color:var(--accent); text-align:right; margin-top:3px; }
+  .wv{color:var(--warn)!important;} .wmv{color:#ffc800!important;} .wpv{color:#c864ff!important;} .wov{color:var(--organ)!important;}
+
+  .cascade { display:flex; align-items:center; gap:4px; flex-wrap:wrap; padding:8px 10px; background:rgba(0,0,0,0.3); border:1px solid var(--border); border-radius:3px; margin-bottom:14px; font-family:'Courier New',monospace; font-size:9px; }
+  .cs { color:var(--muted); transition:color 0.3s; }
+  .cs.on { color:var(--accent2); text-shadow:0 0 8px var(--accent2); }
+  .ca { color:var(--border); }
+
+  .table-wrap { margin-top:4px; overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--border); border-radius:3px; }
+  table { width:100%; border-collapse:collapse; min-width:750px; }
+  th { font-family:'Courier New',monospace; font-size:9px; color:var(--muted); letter-spacing:1px; padding:6px 8px; border-bottom:1px solid var(--border); background:var(--panel); text-align:left; white-space:nowrap; }
+  td { font-family:'Courier New',monospace; font-size:10px; color:var(--text); padding:6px 8px; border-bottom:1px solid rgba(10,32,64,0.5); white-space:nowrap; }
+  .tg{color:var(--accent2);} .tw{color:var(--warn);} .td{color:var(--danger);} .ta{color:var(--accent);}
+
+  .map-page { overflow-y:auto; -webkit-overflow-scrolling:touch; padding:12px 14px 24px; }
+  .map-page::-webkit-scrollbar { display:none; }
+  .map-header { font-family:'Courier New',monospace; font-size:9px; color:var(--muted); letter-spacing:2px; padding:8px 0; border-bottom:1px solid var(--border); margin-bottom:12px; }
+  .sys-summary { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:16px; }
+  .sys-card { background:var(--panel); border:1px solid var(--border); border-radius:3px; padding:10px 8px; text-align:center; }
+  .sys-name { font-family:'Courier New',monospace; font-size:9px; color:var(--muted); letter-spacing:1px; margin-bottom:6px; }
+  .sys-score { font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-weight:700; font-size:18px; margin-bottom:4px; }
+  .sys-detail { font-family:'Courier New',monospace; font-size:8px; color:var(--muted); }
+  .map-section { margin-bottom:16px; }
+  .map-section-title { font-family:'SF Pro Display','Helvetica Neue',Arial,sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; padding:6px 10px; border-radius:3px; margin-bottom:8px; }
+  .map-high { background:rgba(0,255,136,0.12); color:var(--high); border:1px solid rgba(0,255,136,0.3); }
+  .map-medium { background:rgba(255,200,0,0.12); color:var(--medium); border:1px solid rgba(255,200,0,0.3); }
+  .map-low { background:rgba(255,34,85,0.12); color:var(--low); border:1px solid rgba(255,34,85,0.3); }
+  .gene-card { background:var(--panel); border:1px solid var(--border); border-radius:3px; padding:10px 12px; margin-bottom:6px; display:flex; align-items:center; gap:10px; }
+  .gene-card-name { font-family:'Courier New',monospace; font-size:13px; color:var(--text); font-weight:700; min-width:70px; }
+  .gene-card-score { font-family:'Courier New',monospace; font-size:11px; min-width:36px; }
+  .score-high{color:var(--high);} .score-medium{color:var(--medium);} .score-low{color:var(--low);}
+  .gene-card-info { flex:1; }
+  .gene-card-role { font-family:'Courier New',monospace; font-size:9px; color:var(--muted); }
+  .gene-card-ch { font-family:'Courier New',monospace; font-size:8px; color:var(--border); margin-top:2px; }
+  .bar-wrap { width:80px; height:4px; background:var(--border); border-radius:2px; overflow:hidden; flex-shrink:0; }
+  .bar-fill { height:100%; border-radius:2px; }
+  .fc-box { background:rgba(0,0,0,0.3); border:1px solid var(--border); border-radius:3px; padding:10px 12px; margin-top:12px; }
+  .fc-title { font-family:'Courier New',monospace; font-size:9px; color:var(--muted); letter-spacing:2px; margin-bottom:10px; }
+  .fc-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+  .fc-label { font-family:'Courier New',monospace; font-size:10px; color:var(--text); min-width:120px; }
+  .fc-genes { flex:1; display:flex; gap:3px; flex-wrap:wrap; min-width:0; }
+  .fc-gene { font-family:'Courier New',monospace; font-size:8px; padding:2px 4px; border-radius:2px; }
+  .fc-gene.h{background:rgba(0,255,136,0.15);color:var(--high);}
+  .fc-gene.m{background:rgba(255,200,0,0.15);color:var(--medium);}
+  .fc-gene.l{background:rgba(255,34,85,0.15);color:var(--low);}
+  .fc-verdict { font-family:'Courier New',monospace; font-size:9px; padding:2px 8px; border-radius:2px; flex-shrink:0; }
+  .fv-go{background:rgba(0,255,136,0.2);color:var(--high);border:1px solid rgba(0,255,136,0.3);}
+  .fv-med{background:rgba(255,200,0,0.2);color:var(--medium);border:1px solid rgba(255,200,0,0.3);}
+  .fv-warn{background:rgba(255,34,85,0.2);color:var(--low);border:1px solid rgba(255,34,85,0.3);}
+  .fv-special{background:rgba(255,159,64,0.2);color:var(--organ);border:1px solid rgba(255,159,64,0.3);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">PROJECT TS<small>DIGITAL TWIN SIMULATOR v4.0</small></div>
+  <div class="status"><span class="dot"></span>ONLINE<br><span id="ts">--:--:--</span></div>
+</div>
+
+<div class="main-tabs">
+  <button class="main-tab active" onclick="switchMain('graph',this)">GRAPH</button>
+  <button class="main-tab" onclick="switchMain('control',this)">CTRL</button>
+  <button class="main-tab" onclick="switchMain('data',this)">DATA</button>
+  <button class="main-tab" onclick="switchMain('map',this)">MAP</button>
+</div>
+
+<!-- GRAPH PAGE -->
+<div class="page graph-page active" id="page-graph">
+  <div class="ctrl-row">
+    <div class="chip-group">
+      <button class="chip active" onclick="setTarget('face',this)">顔面</button>
+      <button class="chip" onclick="setTarget('pelvis',this)">骨盤</button>
+      <button class="chip" onclick="setTarget('shoulder',this)">肩幅</button>
+    </div>
+    <div class="divider"></div>
+    <div class="chip-group">
+      <button class="chip week active" onclick="setWeek(1,this)">W1</button>
+      <button class="chip week" onclick="setWeek(2,this)">W2</button>
+      <button class="chip week" onclick="setWeek(3,this)">W3</button>
+      <button class="chip week" onclick="setWeek(4,this)">W4</button>
+    </div>
+    <div class="divider"></div>
+    <div class="chip-group">
+      <button class="chip active" id="tab-skel" onclick="setTab('skeletal',this)">SKEL</button>
+      <button class="chip" id="tab-musc" onclick="setTab('muscle',this)">MUSC</button>
+      <button class="chip" id="tab-fat" onclick="setTab('fat',this)">FAT</button>
+      <button class="chip" id="tab-skin" onclick="setTab('skin',this)">SKIN</button>
+      <button class="chip" id="tab-org" onclick="setTab('organ',this)">ORG</button>
+      <button class="chip" id="tab-effc" onclick="setTab('efficacy',this)">EFFC</button>
+    </div>
+  </div>
+  <canvas id="mainChart"></canvas>
+  <div class="metrics">
+    <div class="metric good"><div class="metric-label">EFFICACY</div><div class="metric-value" id="m-eff">--</div><div class="metric-unit">%</div></div>
+    <div class="metric"><div class="metric-label">MITO</div><div class="metric-value" id="m-mito">--</div><div class="metric-unit">fold</div></div>
+    <div class="metric"><div class="metric-label">REJUV</div><div class="metric-value" id="m-rejuv">--</div><div class="metric-unit">%</div></div>
+    <div class="metric warn"><div class="metric-label">RISK</div><div class="metric-value" id="m-risk">--</div><div class="metric-unit">/100</div></div>
+    <div class="metric good"><div class="metric-label">FIX</div><div class="metric-value" id="m-fix">--</div><div class="metric-unit">%</div></div>
+  </div>
+  <div class="run-row">
+    <button class="run-btn" id="runBtn" onclick="runSim()">▶ RUN SIMULATION</button>
+  </div>
+</div>
+
+<!-- CONTROL PAGE -->
+<div class="page control-page" id="page-control">
+  <div class="cascade">
+    <span class="cs" id="cs1">BMP2</span><span class="ca">→</span><span class="cs" id="cs2">RUNX2</span>
+    <span class="ca">|</span>
+    <span class="cs" id="cs3">IGF1</span><span class="ca">→</span><span class="cs" id="cs4">筋肥大</span>
+    <span class="ca">|</span>
+    <span class="cs" id="cs5">MMP1</span><span class="ca">→</span><span class="cs" id="cs6">COL1A1</span>
+    <span class="ca">|</span>
+    <span class="cs" id="cs7">IL6↓</span><span class="ca">→</span><span class="cs" id="cs8">TFAM</span><span class="ca">→</span><span class="cs" id="cs9">FOXO3</span><span class="ca">→</span><span class="cs" id="cs10">TERT</span>
+  </div>
+
+  <div class="s-title">CH.23 — SKELETAL</div>
+  <div class="gene-row">
+    <div class="gene-header"><span class="gene-name">PIEZO1</span><span class="badge bd">1.16</span></div>
+    <div class="gene-desc">機械感知センサー / 全域</div>
+    <input type="range" min="0" max="100" value="60" id="piezo1" oninput="upd('piezo1')">
+    <div class="gene-val" id="v-piezo1">60 nmol</div>
+  </div>
+  <div class="gene-row">
+    <div class="gene-header"><span class="gene-name">BMP2</span><span class="badge bd">1.12</span></div>
+    <div class="gene-desc">骨形成仕上げ / 0〜80・100〜380</div>
+    <input type="range" min="0" max="100" value="40" id="bmp2" oninput="upd('bmp2')">
+    <div class="gene-val" id="v-bmp2">40 nmol</div>
+  </div>
+  <div class="gene-row">
+    <div class="gene-header"><span class="gene-name">TET1</span><span class="badge bs">0.56</span></div>
+    <div class="gene-desc">DNAメチル化消去 / 0〜80</div>
+    <input type="range" min="0" max="80" value="40" id="tet1" oninput="upd('tet1')">
+    <div class="gene-val" id="v-tet1">40 nmol</div>
+  </div>
+  <div class="gene-row wi">
+    <div class="gene-header"><span class="gene-name">NMN → SIRT1</span><span class="badge bi">0.46</span></div>
+    <div class="gene-desc">クロマチン固定化 / 間接</div>
+    <input type="range" min="0" max="100" value="50" id="sirt1" oninput="upd('sirt1')">
+    <div class="gene-val wv" id="v-sirt1">50 mg/kg</div>
+  </div>
+  <div class="gene-row wi">
+    <div class="gene-header"><span class="gene-name">IL-1β → MMP13</span><span class="badge bi">0.21</span></div>
+    <div class="gene-desc">骨基質分解 / 間接・過剰注意</div>
+    <input type="range" min="0" max="30" value="5" id="mmp13" oninput="upd('mmp13')">
+    <div class="gene-val wv" id="v-mmp13">5 pg/mL</div>
+  </div>
+  <div class="gene-row wi">
+    <div class="gene-header"><span class="gene-name">Relaxin → RXFP1</span><span class="badge bi">0.15</span></div>
+    <div class="gene-desc">骨盤じん帯弛緩 / 骨盤モードのみ</div>
+    <input type="range" min="0" max="100" value="30" id="rxfp1" oninput="upd('rxfp1')">
+    <div class="gene-val wv" id="v-rxfp1">30 ng/mL</div>
+  </div>
+
+  <div class="s-title">CH.24 — MUSCLE / FAT</div>
+  <div class="gene-row">
+    <div class="gene-header"><span class="gene-name">LEP</span><span class="badge bd">1.32</span></div>
+    <div class="gene-desc">体脂肪センサー / 全域</div>
+    <input type="range" min="0" max="100" value="50" id="lep" oninput="upd('lep')">
+    <div class="gene-val" id="v-lep">50 nmol</div>
+  </div>
+  <div class="gene-row">
+    <div class="gene-header"><span class="gene-name">IGF1</span><span class="badge bd">1.28</span></div>
+    <div class="gene-desc">筋肥大の主ドライバー / 全域</div>
+    <input type="range" min="0" max="100" value="50" id="igf1" oninput="upd('igf1')">
+    <div class="gene-val" id="v-igf1">50 nmol</div>
+  </div>
+  <div class="gene-row">
+    <div class="gene-header"><span class="gene-name">PPARG</span><span class="badge bd">1.16</span></div>
+    <div class="gene-desc">脂肪細胞分化 / 0〜300・500〜799</div>
+    <input type="range" min="0" max="100" value="40" id="pparg" oninput="upd('pparg')">
+    <div class="gene-val" id="v-pparg">40 nmol</div>
+  </div>
+  <div class="gene-row wi">
+    <div class="gene-header"><span class="gene-name">Follistatin → MSTN</span><span class="badge bi">0.60</span></div>
+    <div class="gene-desc">筋肉量抑制 / 安全ゾーン+間接</div>
+    <input type="range" min="0" max="100" value="30" id="mstn" oninput="upd('mstn')">
+    <div class="gene-val wv" id="v-mstn">30 ng/mL</div>
+  </div>
+
+  <div class="s-title">CH.26 — SKIN / SOFT TISSUE</div>
+  <div class="gene-row wp">
+    <div class="gene-header"><span class="gene-name">ACTA2</span><span class="badge bp">1.29</span></div>
+    <div class="gene-desc">軟組織張力制御 / 全域</div>
+    <input type="range" min="0" max="100" value="40" id="acta2" oninput="upd('acta2')">
+    <div class="gene-val wpv" id="v-acta2">40 nmol</div>
+  </div>
+  <div class="gene-row wp">
+    <div class="gene-header"><span class="gene-name">ELN</span><span class="badge bp">1.20</span></div>
+    <div class="gene-desc">エラスチン・皮膚弾力 / 広域</div>
+    <input type="range" min="0" max="100" value="40" id="eln" oninput="upd('eln')">
+    <div class="gene-val wpv" id="v-eln">40 nmol</div>
+  </div>
+  <div class="gene-row wp">
+    <div class="gene-header"><span class="gene-name">COL1A1</span><span class="badge bp">1.16</span></div>
+    <div class="gene-desc">コラーゲンI型・皮膚の張り / 広域</div>
+    <input type="range" min="0" max="100" value="40" id="col1a1" oninput="upd('col1a1')">
+    <div class="gene-val wpv" id="v-col1a1">40 nmol</div>
+  </div>
+  <div class="gene-row wm">
+    <div class="gene-header"><span class="gene-name">MMP1</span><span class="badge bm">0.98</span></div>
+    <div class="gene-desc">コラーゲン分解・リモデリング準備 / 0〜500</div>
+    <input type="range" min="0" max="100" value="25" id="mmp1" oninput="upd('mmp1')">
+    <div class="gene-val wmv" id="v-mmp1">25 nmol</div>
+  </div>
+  <div class="gene-row wm">
+    <div class="gene-header"><span class="gene-name">HAS2</span><span class="badge bm">0.80</span></div>
+    <div class="gene-desc">ヒアルロン酸・皮膚水分 / 0〜250</div>
+    <input type="range" min="0" max="100" value="35" id="has2" oninput="upd('has2')">
+    <div class="gene-val wmv" id="v-has2">35 nmol</div>
+  </div>
+
+  <div class="s-title">CH.27 — ORGAN / REJUVENATION</div>
+  <div class="gene-row wo">
+    <div class="gene-header"><span class="gene-name">TFAM</span><span class="badge bo">1.29</span></div>
+    <div class="gene-desc">ミトコンドリアDNA維持 / 全域（禁止ゾーンなし）</div>
+    <input type="range" min="0" max="100" value="50" id="tfam" oninput="upd('tfam')">
+    <div class="gene-val wov" id="v-tfam">50 nmol</div>
+  </div>
+  <div class="gene-row wo">
+    <div class="gene-header"><span class="gene-name">FOXO3</span><span class="badge bo">1.25</span></div>
+    <div class="gene-desc">長寿遺伝子・ストレス耐性 / 広域</div>
+    <input type="range" min="0" max="100" value="50" id="foxo3" oninput="upd('foxo3')">
+    <div class="gene-val wov" id="v-foxo3">50 nmol</div>
+  </div>
+  <div class="gene-row wo">
+    <div class="gene-header"><span class="gene-name">IL6（抑制）</span><span class="badge bo">1.12</span></div>
+    <div class="gene-desc">慢性炎症制御・SASP抑制 / 広域</div>
+    <input type="range" min="0" max="100" value="50" id="il6" oninput="upd('il6')">
+    <div class="gene-val wov" id="v-il6">50 nmol</div>
+  </div>
+  <div class="gene-row wo">
+    <div class="gene-header"><span class="gene-name">LGR5</span><span class="badge bo">1.12</span></div>
+    <div class="gene-desc">幹細胞活性化・腸・肝臓再生 / 広域</div>
+    <input type="range" min="0" max="100" value="45" id="lgr5" oninput="upd('lgr5')">
+    <div class="gene-val wov" id="v-lgr5">45 nmol</div>
+  </div>
+  <div class="gene-row wo">
+    <div class="gene-header"><span class="gene-name">PGC1A</span><span class="badge bo">1.03</span></div>
+    <div class="gene-desc">ミトコンドリア新生 / 広域</div>
+    <input type="range" min="0" max="100" value="45" id="pgc1a" oninput="upd('pgc1a')">
+    <div class="gene-val wov" id="v-pgc1a">45 nmol</div>
+  </div>
+  <div class="gene-row wo">
+    <div class="gene-header"><span class="gene-name">YAP1</span><span class="badge bo">1.00</span></div>
+    <div class="gene-desc">臓器再生制御（Hippo） / 広域</div>
+    <input type="range" min="0" max="100" value="40" id="yap1" oninput="upd('yap1')">
+    <div class="gene-val wov" id="v-yap1">40 nmol</div>
+  </div>
+  <div class="gene-row wm">
+    <div class="gene-header"><span class="gene-name">CDKN2A</span><span class="badge bm">0.84</span></div>
+    <div class="gene-desc">細胞老化ブレーキ / 0〜300（最適化のみ）</div>
+    <input type="range" min="0" max="60" value="30" id="cdkn2a" oninput="upd('cdkn2a')">
+    <div class="gene-val wmv" id="v-cdkn2a">30 nmol</div>
+  </div>
+  <div class="gene-row wm">
+    <div class="gene-header"><span class="gene-name">TERT ⚠️</span><span class="badge bm">0.81</span></div>
+    <div class="gene-desc">テロメラーゼ / 0〜200のみ・過剰厳禁</div>
+    <input type="range" min="0" max="40" value="15" id="tert" oninput="upd('tert')">
+    <div class="gene-val wmv" id="v-tert">15 nmol</div>
+  </div>
+
+  <button class="run-btn" style="margin-top:12px" onclick="runSim();switchMain('graph',document.querySelectorAll('.main-tab')[0])">
+    ▶ RUN → GRAPH
+  </button>
+</div>
+
+<!-- DATA PAGE -->
+<div class="page" id="page-data" style="padding:10px 10px 16px;overflow:hidden;flex-direction:column;gap:8px;">
+  <div style="font-family:'Courier New',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;flex-shrink:0;">28-DAY LOG — 33 GENES (CH.23+24+26+27)</div>
+  <div class="table-wrap" style="flex:1;overflow-y:auto;">
+    <table>
+      <thead>
+        <tr><th>DAY</th><th>PIEZO1</th><th>IGF1</th><th>COL1A1</th><th>TFAM</th><th>FOXO3</th><th>LGR5</th><th>TERT</th><th>REJUV%</th><th>EFFICACY</th><th>RISK</th><th>FIX%</th><th>STATUS</th></tr>
+      </thead>
+      <tbody id="tbody">
+        <tr><td colspan="13" style="text-align:center;color:var(--muted);padding:20px;">— RUN SIMULATION —</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MAP PAGE -->
+<div class="page map-page" id="page-map">
+  <div class="map-header">DESIGNABILITY MAP v3 — 33 GENES / CH.23+24+26+27</div>
+
+  <div class="sys-summary">
+    <div class="sys-card">
+      <div class="sys-name">内臓・細胞若返り</div>
+      <div class="sys-score" style="color:var(--organ)">★★★★★</div>
+      <div class="sys-detail">CH.27 / 8遺伝子<br>HIGH:6 MED:2 LOW:0</div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-name">皮膚・軟組織</div>
+      <div class="sys-score" style="color:var(--high)">★★★★★</div>
+      <div class="sys-detail">CH.26 / 8遺伝子<br>HIGH:4 MED:4 LOW:0</div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-name">筋肉・脂肪</div>
+      <div class="sys-score" style="color:var(--high)">★★★★☆</div>
+      <div class="sys-detail">CH.24 / 8遺伝子<br>HIGH:5 MED:1 LOW:0</div>
+    </div>
+    <div class="sys-card">
+      <div class="sys-name">骨格</div>
+      <div class="sys-score" style="color:var(--medium)">★★☆☆☆</div>
+      <div class="sys-detail">CH.23 / 9遺伝子<br>HIGH:3 MED:2 LOW:4</div>
+    </div>
+  </div>
+
+  <div class="map-section">
+    <div class="map-section-title map-high">HIGH — Score 1.0+ / 18遺伝子</div>
+    <div id="map-high"></div>
+  </div>
+  <div class="map-section">
+    <div class="map-section-title map-medium">MEDIUM — Score 0.5〜0.99 / 11遺伝子</div>
+    <div id="map-medium"></div>
+  </div>
+  <div class="map-section">
+    <div class="map-section-title map-low">LOW — Score 0.5未満 / 4遺伝子（第23章のみ）</div>
+    <div id="map-low"></div>
+  </div>
+
+  <div class="fc-box">
+    <div class="fc-title">FEASIBILITY CHECK — 33遺伝子版</div>
+    <div id="fc-rows"></div>
+  </div>
+</div>
+
+<script>
+let target='face', week=1, tab='skeletal', simData=null, af=null, prog=0;
+setInterval(()=>{ document.getElementById('ts').textContent=new Date().toLocaleTimeString('ja-JP'); },1000);
+
+const GENES = [
+  {name:'LEP',    score:1.32, ch:'CH.24', layer:'HIGH',   role:'体脂肪センサー・エネルギー収支',         stars:5},
+  {name:'ACTA2',  score:1.29, ch:'CH.26', layer:'HIGH',   role:'軟組織の筋線維芽細胞制御',               stars:5},
+  {name:'TFAM',   score:1.29, ch:'CH.27', layer:'HIGH',   role:'ミトコンドリアDNA維持・エネルギー産生',   stars:5},
+  {name:'IGF1',   score:1.28, ch:'CH.24', layer:'HIGH',   role:'筋肥大の主ドライバー',                   stars:5},
+  {name:'FOXO3',  score:1.25, ch:'CH.27', layer:'HIGH',   role:'長寿遺伝子・細胞ストレス耐性',           stars:5},
+  {name:'ADIPOQ', score:1.24, ch:'CH.24', layer:'HIGH',   role:'脂肪代謝・インスリン感受性',             stars:5},
+  {name:'ELN',    score:1.20, ch:'CH.26', layer:'HIGH',   role:'皮膚の伸縮性・エラスチン',               stars:4},
+  {name:'TGFb1',  score:1.18, ch:'CH.26', layer:'HIGH',   role:'組織リモデリングの主制御因子',           stars:4},
+  {name:'FTO',    score:1.18, ch:'CH.24', layer:'HIGH',   role:'脂肪蓄積量の調節',                       stars:4},
+  {name:'PPARG',  score:1.16, ch:'CH.24', layer:'HIGH',   role:'脂肪細胞分化の主転写因子',               stars:4},
+  {name:'PIEZO1', score:1.16, ch:'CH.23', layer:'HIGH',   role:'骨格の機械感知センサー',                 stars:4},
+  {name:'COL1A1', score:1.16, ch:'CH.26', layer:'HIGH',   role:'コラーゲンI型・皮膚の張り',             stars:4},
+  {name:'SRY',    score:1.14, ch:'CH.23', layer:'HIGH',   role:'性決定の実行者',                         stars:4},
+  {name:'BMP2',   score:1.12, ch:'CH.23', layer:'HIGH',   role:'骨形成促進・形状変更後の仕上げ',         stars:4},
+  {name:'IL6',    score:1.12, ch:'CH.27', layer:'HIGH',   role:'慢性炎症制御（SASP抑制）',               stars:4},
+  {name:'LGR5',   score:1.12, ch:'CH.27', layer:'HIGH',   role:'腸・肝臓の幹細胞マーカー・再生起点',     stars:4},
+  {name:'PGC1A',  score:1.03, ch:'CH.27', layer:'HIGH',   role:'ミトコンドリア新生の主制御因子',         stars:4},
+  {name:'YAP1',   score:1.00, ch:'CH.27', layer:'HIGH',   role:'臓器サイズ・再生制御（Hippo）',          stars:4},
+  {name:'MMP1',   score:0.98, ch:'CH.26', layer:'MEDIUM', role:'コラーゲン分解・皮膚リモデリング',       stars:3},
+  {name:'ACTN3',  score:0.96, ch:'CH.24', layer:'MEDIUM', role:'筋繊維タイプ（速筋/遅筋）決定',          stars:3},
+  {name:'TYR',    score:0.89, ch:'CH.26', layer:'MEDIUM', role:'メラニン合成の主酵素・肌色制御',         stars:3},
+  {name:'MC1R',   score:0.85, ch:'CH.26', layer:'MEDIUM', role:'メラニン産生・肌色決定',                 stars:3},
+  {name:'CDKN2A', score:0.84, ch:'CH.27', layer:'MEDIUM', role:'細胞老化ブレーキ・ゾンビ細胞制御',       stars:3},
+  {name:'HAS2',   score:0.80, ch:'CH.26', layer:'MEDIUM', role:'ヒアルロン酸合成・皮膚水分保持',         stars:3},
+  {name:'TERT',   score:0.81, ch:'CH.27', layer:'MEDIUM', role:'テロメラーゼ・テロメア延長・細胞寿命',   stars:3},
+  {name:'ADRB3',  score:0.67, ch:'CH.24', layer:'MEDIUM', role:'脂肪燃焼スイッチ',                       stars:2},
+  {name:'MSTN',   score:0.60, ch:'CH.24', layer:'MEDIUM', role:'筋肉量抑制因子',                         stars:2},
+  {name:'KDM3A',  score:0.59, ch:'CH.23', layer:'MEDIUM', role:'H3K9me2除去・SRYスイッチOFF',           stars:2},
+  {name:'TET1',   score:0.56, ch:'CH.23', layer:'MEDIUM', role:'DNAメチル化消去・最上流制御',            stars:2},
+  {name:'SIRT1',  score:0.46, ch:'CH.23', layer:'LOW',    role:'クロマチン固定化・ゲノム安定化',         stars:1},
+  {name:'MMP13',  score:0.21, ch:'CH.23', layer:'LOW',    role:'骨基質分解・肩幅縮小の実行酵素',         stars:1},
+  {name:'RXFP1',  score:0.15, ch:'CH.23', layer:'LOW',    role:'骨盤じん帯弛緩・ワイドニング',           stars:1},
+  {name:'RUNX2',  score:0.09, ch:'CH.23', layer:'LOW',    role:'骨芽細胞分化・固定化の主転写因子',       stars:1},
+];
+
+const FC_DATA = [
+  {label:'細胞若返り全般',    genes:[{n:'TFAM',l:'h'},{n:'FOXO3',l:'h'},{n:'PGC1A',l:'h'},{n:'YAP1',l:'h'}], verdict:'GO', vc:'fv-go'},
+  {label:'脂肪分布全身',      genes:[{n:'LEP',l:'h'},{n:'PPARG',l:'h'},{n:'FTO',l:'h'}], verdict:'GO', vc:'fv-go'},
+  {label:'皮膚質感・弾力',    genes:[{n:'ACTA2',l:'h'},{n:'ELN',l:'h'},{n:'COL1A1',l:'h'}], verdict:'GO', vc:'fv-go'},
+  {label:'炎症老化リセット',  genes:[{n:'IL6',l:'h'},{n:'FOXO3',l:'h'},{n:'CDKN2A',l:'m'}], verdict:'GO', vc:'fv-go'},
+  {label:'臓器幹細胞活性化',  genes:[{n:'LGR5',l:'h'},{n:'YAP1',l:'h'}], verdict:'GO', vc:'fv-go'},
+  {label:'筋肉量制御',        genes:[{n:'IGF1',l:'h'},{n:'MSTN',l:'m'}], verdict:'GO', vc:'fv-go'},
+  {label:'顔面骨格',          genes:[{n:'PIEZO1',l:'h'},{n:'BMP2',l:'h'},{n:'TET1',l:'m'}], verdict:'GO', vc:'fv-go'},
+  {label:'肌色・色素',        genes:[{n:'MC1R',l:'m'},{n:'TYR',l:'m'}], verdict:'+1W', vc:'fv-med'},
+  {label:'骨盤ワイド',        genes:[{n:'PIEZO1',l:'h'},{n:'BMP2',l:'h'},{n:'RXFP1',l:'l'}], verdict:'+1W', vc:'fv-med'},
+  {label:'皮膚リモデリング',  genes:[{n:'MMP1',l:'m'},{n:'COL1A1',l:'h'},{n:'ELN',l:'h'}], verdict:'+1W', vc:'fv-med'},
+  {label:'テロメア最適化',    genes:[{n:'TERT',l:'m'}], verdict:'CAREFUL', vc:'fv-special'},
+  {label:'肩幅縮小',          genes:[{n:'PIEZO1',l:'h'},{n:'BMP2',l:'h'},{n:'MMP13',l:'l'}], verdict:'CAUTION', vc:'fv-warn'},
+  {label:'骨格固定化',        genes:[{n:'BMP2',l:'h'},{n:'RUNX2',l:'l'},{n:'SIRT1',l:'l'}], verdict:'CAUTION', vc:'fv-warn'},
+];
+
+const chColors = {'CH.23':'#00d4ff','CH.24':'#00ff88','CH.26':'#c864ff','CH.27':'#ff9f40'};
+
+function buildMap() {
+  ['HIGH','MEDIUM','LOW'].forEach(layer => {
+    const el = document.getElementById('map-'+layer.toLowerCase());
+    GENES.filter(g=>g.layer===layer).forEach(g => {
+      const pct = Math.min(100,(g.score/1.4)*100);
+      const sc = layer==='HIGH'?'score-high':layer==='MEDIUM'?'score-medium':'score-low';
+      const bc = layer==='HIGH'?'#00ff88':layer==='MEDIUM'?'#ffc800':'#ff2255';
+      const chc = chColors[g.ch]||'#888';
+      const stars = '★'.repeat(g.stars)+'☆'.repeat(5-g.stars);
+      el.innerHTML += `<div class="gene-card">
+        <div class="gene-card-name">${g.name}</div>
+        <div class="gene-card-score ${sc}">${g.score}</div>
+        <div class="gene-card-info">
+          <div class="gene-card-role">${g.role}</div>
+          <div class="gene-card-ch"><span style="color:${chc}">${g.ch}</span> | <span style="color:${bc}">${stars}</span></div>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%;background:${bc};"></div></div>
+      </div>`;
+    });
+  });
+  const fcEl = document.getElementById('fc-rows');
+  FC_DATA.forEach(fc => {
+    fcEl.innerHTML += `<div class="fc-row">
+      <div class="fc-label">${fc.label}</div>
+      <div class="fc-genes">${fc.genes.map(g=>`<span class="fc-gene ${g.l}">${g.n}</span>`).join('')}</div>
+      <div class="fc-verdict ${fc.vc}">${fc.verdict}</div>
+    </div>`;
+  });
+}
+buildMap();
+
+function switchMain(id, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.main-tab').forEach(t=>{
+    if((id==='graph'&&t.textContent.includes('GRAPH'))||(id==='control'&&t.textContent.includes('CTRL'))||(id==='data'&&t.textContent.includes('DATA'))||(id==='map'&&t.textContent.includes('MAP'))) t.classList.add('active');
+  });
+  if(id==='graph'&&simData) setTimeout(()=>drawChart(simData),50);
+}
+function setTarget(t,el){ target=t; document.querySelectorAll('.chip:not(.week)').forEach(b=>{ if(['顔面','骨盤','肩幅'].includes(b.textContent)) b.classList.remove('active'); }); if(el) el.classList.add('active'); if(simData) runSim(); }
+function setWeek(w,el){ week=w; document.querySelectorAll('.chip.week').forEach(b=>b.classList.remove('active')); if(el) el.classList.add('active'); }
+function setTab(t,el){ tab=t; ['tab-skel','tab-musc','tab-fat','tab-skin','tab-org','tab-effc'].forEach(id=>{ const e=document.getElementById(id); if(e) e.classList.remove('active'); }); if(el) el.classList.add('active'); if(simData) drawChart(simData); }
+
+const units={piezo1:'nmol',bmp2:'nmol',tet1:'nmol',sirt1:'mg/kg',mmp13:'pg/mL',rxfp1:'ng/mL',lep:'nmol',igf1:'nmol',pparg:'nmol',mstn:'ng/mL',acta2:'nmol',eln:'nmol',col1a1:'nmol',mmp1:'nmol',has2:'nmol',tfam:'nmol',foxo3:'nmol',il6:'nmol',lgr5:'nmol',pgc1a:'nmol',yap1:'nmol',cdkn2a:'nmol',tert:'nmol'};
+function upd(id){ document.getElementById('v-'+id).textContent=document.getElementById(id).value+' '+units[id]; updCascade(); }
+function updCascade(){
+  const b=+document.getElementById('bmp2').value, ig=+document.getElementById('igf1').value;
+  const m1=+document.getElementById('mmp1').value, c1=+document.getElementById('col1a1').value;
+  const tf=+document.getElementById('tfam').value, fo=+document.getElementById('foxo3').value;
+  const il=+document.getElementById('il6').value, tr=+document.getElementById('tert').value;
+  document.getElementById('cs1').className='cs'+(b>20?' on':'');
+  document.getElementById('cs2').className='cs'+(b>20?' on':'');
+  document.getElementById('cs3').className='cs'+(ig>20?' on':'');
+  document.getElementById('cs4').className='cs'+(ig>20?' on':'');
+  document.getElementById('cs5').className='cs'+(m1>10?' on':'');
+  document.getElementById('cs6').className='cs'+(c1>20?' on':'');
+  document.getElementById('cs7').className='cs'+(il>20?' on':'');
+  document.getElementById('cs8').className='cs'+(tf>20?' on':'');
+  document.getElementById('cs9').className='cs'+(fo>20?' on':'');
+  document.getElementById('cs10').className='cs'+(tr>5?' on':'');
+}
+
+function simulate(){
+  const p={
+    piezo1:+document.getElementById('piezo1').value/100,
+    bmp2:  +document.getElementById('bmp2').value/100,
+    tet1:  +document.getElementById('tet1').value/80,
+    sirt1: +document.getElementById('sirt1').value/100,
+    mmp13: +document.getElementById('mmp13').value/30,
+    rxfp1: +document.getElementById('rxfp1').value/100,
+    lep:   +document.getElementById('lep').value/100,
+    igf1:  +document.getElementById('igf1').value/100,
+    pparg: +document.getElementById('pparg').value/100,
+    mstn:  +document.getElementById('mstn').value/100,
+    acta2: +document.getElementById('acta2').value/100,
+    eln:   +document.getElementById('eln').value/100,
+    col1a1:+document.getElementById('col1a1').value/100,
+    mmp1:  +document.getElementById('mmp1').value/100,
+    has2:  +document.getElementById('has2').value/100,
+    tfam:  +document.getElementById('tfam').value/100,
+    foxo3: +document.getElementById('foxo3').value/100,
+    il6:   +document.getElementById('il6').value/100,
+    lgr5:  +document.getElementById('lgr5').value/100,
+    pgc1a: +document.getElementById('pgc1a').value/100,
+    yap1:  +document.getElementById('yap1').value/100,
+    cdkn2a:+document.getElementById('cdkn2a').value/60,
+    tert:  +document.getElementById('tert').value/40,
+  };
+  const mod={face:{pi:1.0,b:1.0,m:0.8,r:0.0},pelvis:{pi:0.9,b:0.9,m:0.6,r:1.0},shoulder:{pi:0.8,b:0.8,m:1.2,r:0.0}}[target];
+  const data=[];
+  let piezoExp=0,bmp2Exp=0,runx2=0,sirt1Act=0,mmp13Act=0;
+  let igf1Exp=0,ppargExp=0,lepAct=0,muscleGain=0,fatRedist=0;
+  let mmp1Act=0,col1a1Exp=0,elnExp=0,acta2Act=0,has2Act=0,skinQuality=0;
+  let il6Inh=0,tfamAct=0,foxo3Act=0,lgr5Act=0,pgc1aAct=0,yap1Act=0,cdkn2aOpt=0,tertAct=0;
+  let mitoQuality=0,stemCellAct=0,rejuvScore=0;
+  let efficacy=0,fixRate=0;
+
+  for(let d=0;d<=28;d++){
+    const wk=Math.ceil((d+1)/7);
+    const g1=wk>=1?1:0,g2=wk>=2?1:0,g3=wk>=3?1:0,g4=wk>=4?1:0;
+
+    // Skeletal
+    const rankl=p.tet1*g1*Math.min(1,(d/28)*6);
+    mmp13Act+=(p.mmp13*mod.m*g1*0.8-mmp13Act)*0.1;
+    const plasticity=Math.min(1,rankl*0.6+mmp13Act*0.4);
+    piezoExp+=(p.piezo1*mod.pi*g2*plasticity-piezoExp)*0.08;
+    bmp2Exp+=(p.bmp2*mod.b*g2-bmp2Exp)*0.12;
+    runx2+=(bmp2Exp*0.85*0.9-runx2)*0.06;
+    sirt1Act+=(p.sirt1*g3*0.8-sirt1Act)*0.07;
+    fixRate=Math.min(100,runx2*sirt1Act*120*(g3?1:0));
+
+    // Muscle/Fat
+    lepAct+=(p.lep*g1*0.9-lepAct)*0.08;
+    igf1Exp+=(p.igf1*g2*(1+p.mstn*0.5)-igf1Exp)*0.1;
+    ppargExp+=(p.pparg*g2*(0.8+lepAct*0.3)-ppargExp)*0.1;
+    muscleGain=Math.min(100,igf1Exp*70*g2);
+    fatRedist=Math.min(100,(ppargExp*0.5+lepAct*0.3)*100);
+
+    // Skin
+    mmp1Act+=(p.mmp1*g1*0.8-mmp1Act)*0.12;
+    const skinPlasticity=Math.min(1,mmp1Act*1.5);
+    col1a1Exp+=(p.col1a1*g2*skinPlasticity-col1a1Exp)*0.1;
+    elnExp+=(p.eln*g2*skinPlasticity-elnExp)*0.09;
+    acta2Act+=(p.acta2*g3*0.9-acta2Act)*0.08;
+    has2Act+=(p.has2*g3*0.85-has2Act)*0.09;
+    skinQuality=Math.min(100,(col1a1Exp*0.35+elnExp*0.3+acta2Act*0.2+has2Act*0.15)*100);
+
+    // Organ/Rejuvenation cascade
+    // Week1: 炎症リセット
+    il6Inh+=(p.il6*g1*0.85-il6Inh)*0.1;
+    cdkn2aOpt+=(p.cdkn2a*g1*0.8-cdkn2aOpt)*0.09;
+    // Week2: ミトコンドリア強化
+    tfamAct+=(p.tfam*g2*(0.8+il6Inh*0.3)-tfamAct)*0.1;
+    pgc1aAct+=(p.pgc1a*g2*(0.8+il6Inh*0.2)-pgc1aAct)*0.09;
+    mitoQuality=Math.min(100,(tfamAct*0.6+pgc1aAct*0.4)*100);
+    // Week3: 幹細胞活性化
+    lgr5Act+=(p.lgr5*g3*(0.8+il6Inh*0.3)-lgr5Act)*0.09;
+    yap1Act+=(p.yap1*g3*0.85-yap1Act)*0.08;
+    foxo3Act+=(p.foxo3*g2*0.9-foxo3Act)*0.08;
+    stemCellAct=Math.min(100,(lgr5Act*0.5+yap1Act*0.3+foxo3Act*0.2)*100);
+    // Week4: テロメア最適化
+    tertAct+=(p.tert*g4*0.7-tertAct)*0.06;
+    rejuvScore=Math.min(100,(il6Inh*0.2+mitoQuality/100*0.3+stemCellAct/100*0.3+tertAct*0.2)*100);
+
+    const skEff=(piezoExp*0.7+p.bmp2*mod.b*g2*0.3+p.rxfp1*mod.r*g2*0.2)*100;
+    efficacy+=((skEff*0.25+muscleGain*0.2+fatRedist*0.15+skinQuality*0.2+rejuvScore*0.2)-efficacy)*0.05;
+    efficacy=Math.max(0,Math.min(100,efficacy));
+
+    // Risk: tertの過剰は特にリスク高
+    const tertRisk = p.tert>0.7?(p.tert-0.7)*120:0;
+    const risk=Math.min(100,
+      (p.mmp13>0.7?(p.mmp13-0.7)*80:0)+
+      (p.piezo1>0.85?(p.piezo1-0.85)*60:0)+
+      (p.mmp1>0.7?(p.mmp1-0.7)*50:0)+
+      tertRisk
+    )*(1-fixRate/200);
+
+    const st=d===0?'INIT':efficacy>80&&risk<20?'OPTIMAL':efficacy>60&&risk<40?'NOMINAL':risk>60?'ALERT':tertRisk>30?'TERT-WARN':efficacy<30&&d>14?'LOW':'RUNNING';
+    data.push({day:d,
+      piezoExp:+(piezoExp*10).toFixed(2), bmp2Exp:+(bmp2Exp*10).toFixed(2),
+      igf1Exp:+(igf1Exp*10).toFixed(2),
+      col1a1Exp:+(col1a1Exp*10).toFixed(2),
+      tfamAct:+(tfamAct*10).toFixed(2), foxo3Act:+(foxo3Act*10).toFixed(2),
+      lgr5Act:+(lgr5Act*10).toFixed(2), tertAct:+(tertAct*10).toFixed(2),
+      mitoQuality:+mitoQuality.toFixed(1), stemCellAct:+stemCellAct.toFixed(1),
+      rejuvScore:+rejuvScore.toFixed(1),
+      muscleGain:+muscleGain.toFixed(1), fatRedist:+fatRedist.toFixed(1), skinQuality:+skinQuality.toFixed(1),
+      efficacy:+efficacy.toFixed(1), risk:+risk.toFixed(1), fixRate:+fixRate.toFixed(1), st
+    });
+  }
+  return data;
+}
+
+function runSim(){
+  const btn=document.getElementById('runBtn');
+  btn.classList.add('running'); btn.textContent='◌ COMPUTING...';
+  setTimeout(()=>{
+    simData=simulate(); prog=0; animateChart();
+    updateMetrics(simData[simData.length-1]);
+    updateTable(simData);
+    btn.classList.remove('running'); btn.textContent='▶ RUN SIMULATION';
+  },300);
+}
+function animateChart(){
+  if(af) cancelAnimationFrame(af);
+  function step(){ prog=Math.min(prog+1.4,simData.length-1); drawChart(simData,Math.floor(prog)); if(prog<simData.length-1) af=requestAnimationFrame(step); }
+  step();
+}
+
+function drawChart(data,limit){
+  const canvas=document.getElementById('mainChart');
+  const ctx=canvas.getContext('2d');
+  const rect=canvas.getBoundingClientRect();
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=rect.width*dpr; canvas.height=rect.height*dpr;
+  ctx.scale(dpr,dpr);
+  const W=rect.width,H=rect.height;
+  const n=limit!==undefined?limit+1:data.length;
+  const pad={l:34,r:8,t:18,b:26};
+  const w=W-pad.l-pad.r,h=H-pad.t-pad.b;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='rgba(10,32,64,0.9)'; ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){
+    const y=pad.t+h*i/5;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+w,y); ctx.stroke();
+    ctx.fillStyle='rgba(58,96,128,0.7)'; ctx.font='9px Courier New'; ctx.fillText((100-i*20)+'%',2,y+4);
+  }
+  for(let i=0;i<=4;i++){
+    const x=pad.l+w*i/4;
+    ctx.beginPath(); ctx.moveTo(x,pad.t); ctx.lineTo(x,pad.t+h); ctx.stroke();
+    ctx.fillStyle='rgba(58,96,128,0.6)'; ctx.font='9px Courier New'; ctx.fillText('W'+(i+1),x-7,pad.t+h+14);
+  }
+  const toX=i=>pad.l+(i/(data.length-1))*w;
+  const toY=(v,mx=100)=>pad.t+h*(1-v/mx);
+  function line(arr,color,mx=100,dash=[]){
+    if(n<2) return;
+    ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=2; ctx.setLineDash(dash);
+    for(let i=0;i<n;i++){const x=toX(i),y=toY(arr[i],mx);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();
+    ctx.beginPath(); ctx.strokeStyle=color+'33'; ctx.lineWidth=7;
+    for(let i=0;i<n;i++){const x=toX(i),y=toY(arr[i],mx);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  function fill(arr,color,mx=100){
+    if(n<2) return;
+    ctx.beginPath();
+    for(let i=0;i<n;i++){const x=toX(i),y=toY(arr[i],mx);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.lineTo(toX(n-1),pad.t+h); ctx.lineTo(pad.l,pad.t+h); ctx.closePath();
+    ctx.fillStyle=color; ctx.fill();
+  }
+  function legend(items){
+    items.forEach(([lb,col],i)=>{
+      ctx.fillStyle=col; ctx.fillRect(pad.l+i*70,pad.t+3,14,2);
+      ctx.fillStyle='rgba(200,224,240,0.55)'; ctx.font='8px Courier New'; ctx.fillText(lb,pad.l+i*70+18,pad.t+8);
+    });
+  }
+
+  if(tab==='skeletal'){
+    fill(data.map(d=>d.efficacy),'rgba(0,212,255,0.05)');
+    line(data.map(d=>d.efficacy),'#00d4ff');
+    line(data.map(d=>d.piezoExp*10),'#00ff88');
+    line(data.map(d=>d.bmp2Exp*10),'#ffc800',100,[4,4]);
+    line(data.map(d=>d.risk),'#ff2255',100,[2,6]);
+    legend([['EFF','#00d4ff'],['PIEZO1','#00ff88'],['BMP2','#ffc800'],['RISK','#ff2255']]);
+  } else if(tab==='muscle'){
+    fill(data.map(d=>d.muscleGain),'rgba(0,255,136,0.05)');
+    line(data.map(d=>d.muscleGain),'#00ff88');
+    line(data.map(d=>d.igf1Exp*10),'#00d4ff');
+    line(data.map(d=>d.risk),'#ff2255',100,[2,6]);
+    legend([['MUSCLE','#00ff88'],['IGF1','#00d4ff'],['RISK','#ff2255']]);
+  } else if(tab==='fat'){
+    fill(data.map(d=>d.fatRedist),'rgba(255,200,0,0.05)');
+    line(data.map(d=>d.fatRedist),'#ffc800');
+    line(data.map(d=>d.ppargExp*10),'#c864ff');
+    line(data.map(d=>d.risk),'#ff2255',100,[2,6]);
+    legend([['FAT','#ffc800'],['PPARG','#c864ff'],['RISK','#ff2255']]);
+  } else if(tab==='skin'){
+    fill(data.map(d=>d.skinQuality),'rgba(200,100,255,0.05)');
+    line(data.map(d=>d.skinQuality),'#c864ff');
+    line(data.map(d=>d.col1a1Exp*10),'#00d4ff');
+    line(data.map(d=>d.elnExp*10),'#00ff88');
+    line(data.map(d=>d.risk),'#ff2255',100,[2,6]);
+    legend([['SKIN','#c864ff'],['COL1A1','#00d4ff'],['ELN','#00ff88'],['RISK','#ff2255']]);
+  } else if(tab==='organ'){
+    fill(data.map(d=>d.rejuvScore),'rgba(255,159,64,0.06)');
+    line(data.map(d=>d.rejuvScore),'#ff9f40');
+    line(data.map(d=>d.mitoQuality),'#00d4ff');
+    line(data.map(d=>d.stemCellAct),'#00ff88');
+    line(data.map(d=>d.tertAct*10),'#ffc800',100,[4,4]);
+    legend([['REJUV','#ff9f40'],['MITO','#00d4ff'],['STEM','#00ff88'],['TERT','#ffc800']]);
+  } else {
+    fill(data.map(d=>d.efficacy),'rgba(0,212,255,0.06)');
+    line(data.map(d=>d.efficacy),'#00d4ff');
+    line(data.map(d=>d.rejuvScore),'#ff9f40');
+    line(data.map(d=>d.skinQuality),'#c864ff',100,[4,4]);
+    line(data.map(d=>d.risk),'#ff2255',100,[2,4]);
+    const y80=toY(80);
+    ctx.beginPath(); ctx.strokeStyle='rgba(0,255,136,0.25)'; ctx.setLineDash([4,4]); ctx.lineWidth=1;
+    ctx.moveTo(pad.l,y80); ctx.lineTo(pad.l+w,y80); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='rgba(0,255,136,0.45)'; ctx.font='8px Courier New'; ctx.fillText('TARGET 80%',pad.l+4,y80-3);
+    legend([['EFF','#00d4ff'],['REJUV','#ff9f40'],['SKIN','#c864ff'],['RISK','#ff2255']]);
+  }
+}
+
+function updateMetrics(d){
+  const e=d.efficacy,r=d.risk;
+  document.getElementById('m-eff').textContent=e.toFixed(0);
+  document.getElementById('m-eff').parentElement.className='metric '+(e>=80?'good':e>=60?'':'warn');
+  document.getElementById('m-mito').textContent=d.tfamAct.toFixed(1);
+  document.getElementById('m-rejuv').textContent=d.rejuvScore.toFixed(0);
+  document.getElementById('m-risk').textContent=r.toFixed(0);
+  document.getElementById('m-risk').parentElement.className='metric '+(r>=60?'danger':r>=30?'warn':'');
+  document.getElementById('m-fix').textContent=d.fixRate.toFixed(0);
+}
+
+function updateTable(data){
+  document.getElementById('tbody').innerHTML=data.map(d=>{
+    const ec=d.efficacy>=80?'tg':d.efficacy>=60?'ta':'tw';
+    const rc=d.risk>=60?'td':d.risk>=30?'tw':'tg';
+    const sc=d.st==='OPTIMAL'?'tg':d.st==='ALERT'||d.st==='TERT-WARN'?'td':d.st==='RUNNING'?'ta':'';
+    return `<tr>
+      <td class="ta">D${String(d.day).padStart(2,'0')}</td>
+      <td>${d.piezoExp}x</td><td>${d.igf1Exp}x</td>
+      <td>${d.col1a1Exp}x</td><td>${d.tfamAct}x</td>
+      <td>${d.foxo3Act}x</td><td>${d.lgr5Act}x</td><td>${d.tertAct}x</td>
+      <td class="${d.rejuvScore>=80?'tg':''}">${d.rejuvScore}%</td>
+      <td class="${ec}">${d.efficacy}%</td>
+      <td class="${rc}">${d.risk}</td>
+      <td class="${d.fixRate>=80?'tg':''}">${d.fixRate}%</td>
+      <td class="${sc}">${d.st}</td>
+    </tr>`;
+  }).join('');
+}
+
+updCascade();
+runSim();
+</script>
+</body>
+</html>
